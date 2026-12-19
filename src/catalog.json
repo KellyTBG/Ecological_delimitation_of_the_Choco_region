@@ -1,0 +1,126 @@
+{
+  "citation": "Bocanegra-González, K.T., Cuevas-González, J.P., Dexter, G.K. and Pennington, R.T. (2024). The genus Inga in the Chocó region. Sello Editorial Universidad del Tolima. https://repository.ut.edu.co/handle/001/3862",
+  "countries": [
+    {
+      "id": "colombia",
+      "name": "Colombia"
+    },
+    {
+      "id": "ecuador",
+      "name": "Ecuador"
+    },
+    {
+      "id": "panama",
+      "name": "Panama"
+    }
+  ],
+  "layers": [
+    {
+      "id": "region",
+      "name": "Chocó ecological region",
+      "color": "#1b7837",
+      "description": "Wet forest unit delimited in the book (chapter 1).",
+      "full": {
+        "country": "full",
+        "map": "data/map/region_full.geojson",
+        "download": "data/downloads/choco_region_full.geojson",
+        "area_km2": 162691,
+        "bytes": 2496175,
+        "bbox": [
+          -79.7759,
+          -2.3848,
+          -73.1736,
+          9.2792
+        ]
+      },
+      "parts": [
+        {
+          "country": "colombia",
+          "map": "data/map/region_colombia.geojson",
+          "download": "data/downloads/choco_region_colombia.geojson",
+          "area_km2": 141224,
+          "bytes": 1975957,
+          "bbox": [
+            -79.0027,
+            1.1201,
+            -73.1736,
+            9.2792
+          ]
+        },
+        {
+          "country": "ecuador",
+          "map": "data/map/region_ecuador.geojson",
+          "download": "data/downloads/choco_region_ecuador.geojson",
+          "area_km2": 15546,
+          "bytes": 305968,
+          "bbox": [
+            -79.7759,
+            -2.3848,
+            -78.4144,
+            1.433
+          ]
+        },
+        {
+          "country": "panama",
+          "map": "data/map/region_panama.geojson",
+          "download": "data/downloads/choco_region_panama.geojson",
+          "area_km2": 5921,
+          "bytes": 214332,
+          "bbox": [
+            -78.4106,
+            7.2351,
+            -77.1633,
+            8.6734
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transition",
+      "name": "Transition zones",
+      "color": "#e08a00",
+      "description": "Transitional forests of Ecuador and Panama, outside the wet unit.",
+      "full": {
+        "country": "full",
+        "map": "data/map/transition_full.geojson",
+        "download": "data/downloads/choco_transition_full.geojson",
+        "area_km2": 27098,
+        "bytes": 958725,
+        "bbox": [
+          -80.7944,
+          -3.6678,
+          -77.1369,
+          9.6361
+        ]
+      },
+      "parts": [
+        {
+          "country": "ecuador",
+          "map": "data/map/transition_ecuador.geojson",
+          "download": "data/downloads/choco_transition_ecuador.geojson",
+          "area_km2": 15636,
+          "bytes": 99191,
+          "bbox": [
+            -80.7944,
+            -3.6678,
+            -79.1948,
+            1.0858
+          ]
+        },
+        {
+          "country": "panama",
+          "map": "data/map/transition_panama.geojson",
+          "download": "data/downloads/choco_transition_panama.geojson",
+          "area_km2": 11462,
+          "bytes": 859575,
+          "bbox": [
+            -79.6462,
+            7.9466,
+            -77.1369,
+            9.6361
+          ]
+        }
+      ]
+    }
+  ]
+}

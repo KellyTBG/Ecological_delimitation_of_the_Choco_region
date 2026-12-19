@@ -1,0 +1,9 @@
+[build]
+target = "index.html"
+dist = "dist"
+# relative paths: works at a domain root or in a subfolder (GitHub Pages)
+public_url = "./"
+
+[serve]
+address = "127.0.0.1"
+port = 8080
