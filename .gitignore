@@ -1,3 +1,7 @@
 /target
 /dist
 /.cache
+
+# QGIS layer metadata sidecar files (limited to data folders: .qmd is also used by Quarto)
+data/**/*.qmd
+public/data/**/*.qmd
