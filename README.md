@@ -82,6 +82,8 @@ docker compose up -d    # start again
 | You want to… | Do this (left panel) |
 |---|---|
 | See one country only | Under **Area**, press *Colombia*, *Ecuador*, *Panama* or *Peru*. *Whole region* goes back to everything. |
+| See only some departments (provinces in Ecuador and Panama) | Choose a country, then tick them under **Departments** / **Provinces**. **Clear** shows the whole country again. |
+| Download only those | Tick the units and departments you want, then press **What is on the map** under **Download**. |
 | Hide or show the delimitation | Tick or untick the boxes under **Delimitation**. |
 | Change the background map | Press *Satellite* or *Streets*. |
 | See the vegetation units | Under **Bioclimatic units and associated vegetation types**, tick the ones you want, or press *Show all*. |
@@ -112,24 +114,27 @@ Mean annual temperature ≥ 24 °C, mean annual precipitation ≥ 2000 mm, poten
 
 Each pixel is classified by three of those thresholds (temperature, precipitation, elevation); practically all of them meet the evapotranspiration one. **The vegetation names are an interpretation of each combination, not observed land cover.**
 
-| Unit | Temperature ≥ 24 °C | Precipitation ≥ 2000 mm | Elevation ≤ 1000 m |
-|---|---|---|---|
-| Lowland tropical humid forest | yes | yes | yes |
-| Tropical dry forest and savannas | yes | no | yes |
-| Foothill humid forest | no | yes | yes |
-| Montane humid forest and cloud forest | no | yes | no |
-| Andean forest and high-mountain vegetation | no | no | no |
-| Desert vegetation and coastal arid scrub | no | no | yes |
+The table shows the range of each variable inside every unit, from the 5th to the 95th percentile of its pixels, so it leaves out the most extreme values.
+
+| Unit | Elevation (m) | Temperature (°C) | Precipitation (mm/yr) | Potential evapotranspiration (mm/yr) |
+|---|---|---|---|---|
+| Lowland tropical humid forest | 64–440 | 25–28 | 2,101–3,984 | 1,163–1,652 |
+| Tropical dry forest and savannas | 10–615 | 24–28 | 373–1,964 | 1,191–2,040 |
+| Foothill humid forest | 452–979 | 22–24 | 2,100–5,027 | 1,052–1,560 |
+| Montane humid forest and cloud forest | 1,044–3,272 | 9–23 | 2,041–3,851 | 1,027–1,528 |
+| Andean forest and high-mountain vegetation | 1,203–4,696 | 2–22 | 78–1,825 | 945–1,796 |
+| Desert vegetation and coastal arid scrub | 13–965 | 18–24 | 2–1,827 | 1,190–1,780 |
 
 **Note on tropical dry forest and savannas:** the unit includes transitional areas. About half of it in Panama and Peru receives 1800–2000 mm per year, close to the humid forest threshold. Holdridge-based definitions of tropical dry forest use 700–2000 mm (Espinal 1985); the driest parts fall below that range.
 
-The ranges shown in the geoviewer go from the 5th to the 95th percentile of each variable. Patches under ~10 km² are merged into their neighbour, and warm areas above 1000 m (about 0.02 %) are left out.
+Patches under ~10 km² are merged into their neighbour, and warm areas above 1000 m (about 0.02 %) are left out.
 
 ### Data sources
 
 - Climate: WorldClim version 1 (temperature, precipitation) and Global-ET0 version 3 (potential evapotranspiration).
 - Elevation: SRTM, 90 m. Pixel size of the bioclimatic units: about 460 m.
 - Country boundaries: Natural Earth 1:10m (public domain). Coast falling outside those borders is assigned to the nearest country, so the countries add up to the whole area.
+- Departments and provinces: [geoBoundaries](https://www.geoboundaries.org) (gbOpen). Colombia: IGAC, CC BY 4.0. Panama: OpenStreetMap contributors, ODbL. Ecuador: CC0. Peru: public domain. The bioclimatic unit downloads carry them in the `department` property; their elevation and climate ranges are those of the whole unit.
 - The two transition zones have no names in the original file; they were identified as Ecuador and Panama by their location.
 
 ## If something does not work

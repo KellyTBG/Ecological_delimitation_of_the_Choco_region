@@ -9,6 +9,8 @@ use wasm_bindgen::prelude::*;
 extern "C" {
     #[wasm_bindgen(js_namespace = geoviewer)]
     fn update(element: &JsValue, state: &str);
+    #[wasm_bindgen(js_namespace = geoviewer)]
+    fn download(selection: &str);
 }
 
 #[derive(Serialize)]
@@ -16,6 +18,15 @@ struct MapState {
     basemap: &'static str,
     layers: Vec<MapLayer>,
     bounds: String,
+    /// Empty means every department.
+    departments: Vec<String>,
+}
+
+#[derive(Serialize)]
+struct Selection {
+    urls: Vec<String>,
+    departments: Vec<String>,
+    name: String,
 }
 
 fn main() {
@@ -72,14 +83,22 @@ fn App() -> impl IntoView {
     let hidden = RwSignal::new(unit_ids.clone());
     let basemap = RwSignal::new("satellite");
     let canvas = NodeRef::<html::Main>::new();
+    let chosen_departments = RwSignal::new(Vec::<String>::new());
 
     // Every time the selection changes, the whole state is sent to the map.
     Effect::new(move |_| {
         let Some(element) = canvas.get() else { return };
-        let state = catalog.with_value(|c| MapState {
-            basemap: basemap.get(),
-            layers: c.map_layers(&country.get(), &hidden.get()),
-            bounds: serde_json::to_string(&c.bounds(&country.get(), &hidden.get())).unwrap_or_default(),
+        let state = catalog.with_value(|c| {
+            let (selected, off, departments) = (country.get(), hidden.get(), chosen_departments.get());
+            let bounds = c
+                .department_bounds(&selected, &departments)
+                .unwrap_or_else(|| c.bounds(&selected, &off));
+            MapState {
+                basemap: basemap.get(),
+                layers: c.map_layers(&selected, &off),
+                bounds: serde_json::to_string(&bounds).unwrap_or_default(),
+                departments,
+            }
         });
         update(&element, &serde_json::to_string(&state).unwrap_or_default());
     });
@@ -125,6 +144,8 @@ fn App() -> impl IntoView {
         })
     };
     let show_units = set_units.clone();
+    let show_for_department = set_units.clone();
+    let departments_open = RwSignal::new(true);
     // the list of units can be folded; Show all and Hide all stay in reach
     let units_open = RwSignal::new(true);
 
@@ -134,6 +155,7 @@ fn App() -> impl IntoView {
         if nothing_to_show {
             show_units(true);
         }
+        chosen_departments.set(Vec::new());
         country.set(id);
     };
 
@@ -172,6 +194,52 @@ fn App() -> impl IntoView {
         })
     };
 
+    // Ticking a department with every unit hidden would show nothing: show them all.
+    let department_list = move || {
+        let selected = country.get();
+        catalog.with_value(|c| {
+            c.departments_of(&selected)
+                .iter()
+                .map(|d| {
+                    let (checked, changed, label) = (d.name.clone(), d.name.clone(), d.name.clone());
+                    let show_units = show_for_department.clone();
+                    view! {
+                        <label>
+                            <input
+                                type="checkbox"
+                                prop:checked=move || chosen_departments.get().contains(&checked)
+                                on:change=move |_| {
+                                    if catalog.with_value(|c| !c.any_unit_visible(&hidden.get_untracked())) {
+                                        show_units(true);
+                                    }
+                                    chosen_departments.update(|chosen| {
+                                        match chosen.iter().position(|x| *x == changed) {
+                                            Some(i) => { chosen.remove(i); }
+                                            None => chosen.push(changed.clone()),
+                                        }
+                                    })
+                                }
+                            />
+                            {label}
+                        </label>
+                    }
+                })
+                .collect_view()
+        })
+    };
+
+    let division = move || match country.get().as_str() {
+        "ecuador" | "panama" => "Provinces",
+        _ => "Departments",
+    };
+
+    let download_selection = move |_| {
+        let (selected, departments) = (country.get_untracked(), chosen_departments.get_untracked());
+        let urls = catalog.with_value(|c| c.visible_unit_files(&selected, &hidden.get_untracked()));
+        let selection = Selection { urls, departments, name: format!("choco_units_{selected}_selection.geojson") };
+        download(&serde_json::to_string(&selection).unwrap_or_default());
+    };
+
     view! {
         <aside>
             <header>
@@ -192,6 +260,26 @@ fn App() -> impl IntoView {
                             >{name}</button>
                         }
                     }).collect_view()}
+                </div>
+            </section>
+
+            <section hidden=move || country.get() == ALL>
+                <h2>
+                    <button
+                        class="fold"
+                        aria-expanded=move || departments_open.get().to_string()
+                        aria-controls="department-list"
+                        on:click=move |_| departments_open.update(|open| *open = !*open)
+                    >
+                        {division}
+                    </button>
+                </h2>
+                <div id="department-list" hidden=move || !departments_open.get()>
+                    <p class="hint">"Tick some to see the bioclimatic units only there. Nothing ticked shows the whole country."</p>
+                    <div class="departments">{department_list}</div>
+                    <div class="buttons">
+                        <button on:click=move |_| chosen_departments.set(Vec::new())>"Clear"</button>
+                    </div>
                 </div>
             </section>
 
@@ -227,6 +315,15 @@ fn App() -> impl IntoView {
 
             <section>
                 <h2>"Download (GeoJSON, WGS 84)"</h2>
+                <button
+                    class="download"
+                    hidden=move || chosen_departments.get().is_empty()
+                    disabled=move || catalog.with_value(|c| !c.any_unit_visible(&hidden.get()))
+                    on:click=download_selection
+                >
+                    <span>"What is on the map"</span>
+                    <small>{move || format!("Visible units in the {} ticked", chosen_departments.get().len())}</small>
+                </button>
                 {downloads}
                 {unit_downloads}
             </section>
@@ -242,7 +339,7 @@ fn App() -> impl IntoView {
                 </ul>
                 <h2>"How to cite"</h2>
                 <p>{catalog.with_value(|c| c.citation.clone())}</p>
-                <p>"Country boundaries: Natural Earth. Areas computed in an equal-area projection."</p>
+                <p>"Country boundaries: Natural Earth. Departments and provinces: geoBoundaries. Areas computed in an equal-area projection."</p>
             </section>
         </aside>
         <main node_ref=canvas></main>
