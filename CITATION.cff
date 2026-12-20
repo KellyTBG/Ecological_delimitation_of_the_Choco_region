@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use these data or the geoviewer, please cite the book."
+title: "Ecological delimitation of the Chocó region"
+type: dataset
+license: BSD-3-Clause
+repository-code: "https://github.com/legut00/Ecological_delimitation_of_the_Choco_region"
+authors: &authors
+  - family-names: "Bocanegra-González"
+    given-names: "Kelly T."
+  - family-names: "Cuevas-González"
+    given-names: "Juan Pablo"
+  - family-names: "Dexter"
+    given-names: "Kyle G."
+  - family-names: "Pennington"
+    given-names: "R. Toby"
+preferred-citation:
+  type: book
+  title: "The genus Inga in the Chocó region"
+  authors: *authors
+  year: 2024
+  edition: "1"
+  publisher:
+    name: "Sello Editorial Universidad del Tolima"
+  isbn: "978-958-509-002-6"
+  url: "https://repository.ut.edu.co/handle/001/3862"

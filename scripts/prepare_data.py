@@ -13,6 +13,7 @@ import urllib.request
 from pathlib import Path
 
 import geopandas as gpd
+import numpy as np
 import shapely
 from shapely.geometry import MultiPolygon, mapping
 
@@ -24,10 +25,14 @@ BOUNDARIES = ROOT / ".cache" / "ne_10m_admin_0_countries.geojson"
 BOUNDARIES_URL = ("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/"
                   "v5.1.2/geojson/ne_10m_admin_0_countries.geojson")
 
-COUNTRIES = {"colombia": ("COL", "Colombia"), "ecuador": ("ECU", "Ecuador"), "panama": ("PAN", "Panama")}
+COUNTRIES = {"colombia": ("COL", "Colombia"), "ecuador": ("ECU", "Ecuador"), "panama": ("PAN", "Panama"), "peru": ("PER", "Peru")}
 EQUAL_AREA = 6933        # equal-area projection used to compute km²
+UNIT_NOTES = {2: ("Includes transitional areas: about half of this unit in Panama and Peru receives "
+                  "1800–2000 mm per year, close to the humid forest threshold. Holdridge-based definitions "
+                  "of tropical dry forest use 700–2000 mm (Espinal 1985); the driest parts fall below that range.")}
+UNIT_COLORS = ["#d7301f", "#fd8d3c", "#8fd19e", "#1b7837", "#8c6d4f", "#f3df7a"]
 SIMPLIFICATION = 0.001   # degrees (~110 m), map copies only
-CITATION = ("Bocanegra-González, K.T., Cuevas-González, J.P., Dexter, G.K. and Pennington, R.T. (2024). "
+CITATION = ("Bocanegra-González, K.T., Cuevas-González, J.P., Dexter, K.G. and Pennington, R.T. (2024). "
             "The genus Inga in the Chocó region. Sello Editorial Universidad del Tolima. "
             "https://repository.ut.edu.co/handle/001/3862")
 
@@ -60,10 +65,14 @@ def split_by_country(geom, countries):
     Natural Earth borders (shorelines, coast) goes to the nearest country."""
     parts = {k: list(polygons(geom.intersection(c)).geoms) for k, c in countries.items()}
     leftover = polygons(geom.difference(shapely.union_all(list(countries.values()))))
-    for piece in leftover.geoms:
-        nearest = min(countries, key=lambda k: piece.distance(countries[k]))
-        parts[nearest].append(piece)
-    return {k: polygons(shapely.union_all(v)) for k, v in parts.items() if v}
+    pieces = list(leftover.geoms)
+    if pieces:
+        names = list(countries)
+        distances = np.stack([shapely.distance(pieces, countries[k]) for k in names])
+        for piece, nearest in zip(pieces, distances.argmin(axis=0)):
+            parts[names[nearest]].append(piece)
+    merged = {k: polygons(shapely.union_all(v)) for k, v in parts.items() if v}
+    return {k: v for k, v in merged.items() if km2(v) >= 1}
 
 
 def write_geojson(path, features, decimals):
@@ -75,16 +84,18 @@ def write_geojson(path, features, decimals):
     path.write_text(json.dumps(collection, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
-def layer_file(layer, country, features):
+def layer_file(layer, country, features, with_map=True):
     download = DOWNLOADS / f"choco_{layer}_{country}.geojson"
     write_geojson(download, features, 6)
-    simplified = [(p, polygons(shapely.simplify(g, SIMPLIFICATION, preserve_topology=True)))
-                  for p, g in features]
     map_copy = MAP / f"{layer}_{country}.geojson"
-    write_geojson(map_copy, simplified, 5)
+    if with_map:
+        tolerance = SIMPLIFICATION if layer in ("region", "transition") else 5 * SIMPLIFICATION
+        simplified = [(p, polygons(shapely.simplify(g, tolerance, preserve_topology=True)))
+                      for p, g in features]
+        write_geojson(map_copy, simplified, 5)
     bbox = shapely.total_bounds([g for _, g in features])
     return {"country": country,
-            "map": str(map_copy.relative_to(ROOT / "public")),
+            "map": str(map_copy.relative_to(ROOT / "public")) if with_map else "",
             "download": str(download.relative_to(ROOT / "public")),
             "area_km2": round(sum(p["area_km2"] for p, _ in features)),
             "bytes": download.stat().st_size,
@@ -109,9 +120,9 @@ def main():
         transition[k] = g
 
     layers = [
-        ("region", "Chocó ecological region", "#1b7837",
+        ("region", "Chocó ecological region", "#6a3d9a",
          "Wet forest unit delimited in the book (chapter 1).", region_by_country),
-        ("transition", "Transition zones", "#e08a00",
+        ("transition", "Transition zones", "#1f78b4",
          "Transitional forests of Ecuador and Panama, outside the wet unit.", transition),
     ]
     catalog = {"citation": CITATION,
@@ -121,9 +132,37 @@ def main():
         features = {k: ({"zone": name, "country": COUNTRIES[k][1], "area_km2": round(km2(parts[k]), 1),
                          "citation": CITATION}, parts[k]) for k in COUNTRIES if k in parts}
         catalog["layers"].append({
-            "id": layer, "name": name, "color": color, "description": description,
+            "id": layer, "group": "delimitation", "name": name, "color": color,
+            "description": description, "ranges": None,
             "full": layer_file(layer, "full", list(features.values())),
             "parts": [layer_file(layer, k, [f]) for k, f in features.items()]})
+
+    # bioclimatic units: one layer per unit, plus one download with all of them
+    units = gpd.read_file(SOURCE / "bioclimatic_units.geojson")
+    with open(SOURCE / "bioclimatic_units.geojson", encoding="utf-8") as f:
+        source = [feature["properties"] for feature in json.load(f)["features"]]
+    by_country = {k: [] for k in COUNTRIES}
+    for props, geom in zip(source, units.geometry):
+        whole = polygons(shapely.make_valid(geom))
+        split = split_by_country(whole, countries)
+        covered = sum(km2(g) for g in split.values())
+        assert abs(km2(whole) - covered) / km2(whole) < 1e-3, f"{props['name']}: area lost in the split"
+        ranges = {k: props[k] for k in ("elevation_m", "temperature_c", "precipitation_mm", "pet_mm")}
+        note = UNIT_NOTES.get(props["unit"])
+        features = {k: ({"unit": props["unit"], "zone": props["name"], "country": COUNTRIES[k][1],
+                         "area_km2": round(km2(split[k]), 1), "color": UNIT_COLORS[props["unit"] - 1],
+                         **ranges, **({"note": note} if note else {}), "citation": CITATION}, split[k]) for k in COUNTRIES if k in split}
+        for k, feature in features.items():
+            by_country[k].append(feature)
+        slug = f"unit{props['unit']}"
+        catalog["layers"].append({
+            "id": slug, "group": "units", "name": props["name"], "color": UNIT_COLORS[props["unit"] - 1],
+            "description": "", "ranges": ranges, "note": note,
+            "full": layer_file(slug, "full", list(features.values())),
+            "parts": [layer_file(slug, k, [f]) for k, f in features.items()]})
+    catalog["all_units"] = {
+        "full": layer_file("units", "full", [f for v in by_country.values() for f in v], with_map=False),
+        "parts": [layer_file("units", k, v, with_map=False) for k, v in by_country.items()]}
 
     total = km2(whole_region)
     by_country = sum(km2(g) for g in region_by_country.values())

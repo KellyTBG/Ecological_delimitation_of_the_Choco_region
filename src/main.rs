@@ -1,6 +1,6 @@
 mod catalog;
 
-use catalog::{Layer, LayerFile, MapLayer, ALL};
+use catalog::{Layer, LayerFile, MapLayer, Ranges, ALL, UNITS};
 use leptos::{html, prelude::*};
 use serde::Serialize;
 use wasm_bindgen::prelude::*;
@@ -49,11 +49,27 @@ fn download_link(title: String, file: &LayerFile) -> impl IntoView {
     }
 }
 
+fn range_text(r: &Ranges) -> String {
+    let span = |v: [i32; 2], unit: &str| {
+        let show = |n: i32| thousands(n.max(0) as u32);
+        format!("{}–{} {unit}", show(v[0]), show(v[1]))
+    };
+    format!(
+        "Elevation {} · Temperature {} · Precipitation {} · PET {}",
+        span(r.elevation_m, "m"),
+        span(r.temperature_c, "°C"),
+        span(r.precipitation_mm, "mm/yr"),
+        span(r.pet_mm, "mm/yr"),
+    )
+}
+
 #[component]
 fn App() -> impl IntoView {
     let catalog = StoredValue::new(catalog::load());
     let country = RwSignal::new(ALL.to_string());
-    let hidden = RwSignal::new(Vec::<String>::new());
+    // the units start hidden so the delimitation is what shows first
+    let unit_ids = catalog.with_value(|c| c.group(UNITS).map(|l| l.id.clone()).collect::<Vec<_>>());
+    let hidden = RwSignal::new(unit_ids.clone());
     let basemap = RwSignal::new("satellite");
     let canvas = NodeRef::<html::Main>::new();
 
@@ -63,7 +79,7 @@ fn App() -> impl IntoView {
         let state = catalog.with_value(|c| MapState {
             basemap: basemap.get(),
             layers: c.map_layers(&country.get(), &hidden.get()),
-            bounds: serde_json::to_string(&c.bounds(&country.get())).unwrap_or_default(),
+            bounds: serde_json::to_string(&c.bounds(&country.get(), &hidden.get())).unwrap_or_default(),
         });
         update(&element, &serde_json::to_string(&state).unwrap_or_default());
     });
@@ -92,17 +108,39 @@ fn App() -> impl IntoView {
                 <i style=format!("background:{}", layer.color)></i>
                 <span>
                     <b>{layer.name.clone()}</b>
-                    <small>{layer.description.clone()}</small>
+                    <small>{layer.ranges.as_ref().map(range_text).unwrap_or(layer.description.clone())}</small>
+                    {layer.note.clone().map(|note| view! { <small class="note">{note}</small> })}
                 </span>
             </label>
         }
     };
 
+    let set_units = {
+        let unit_ids = unit_ids.clone();
+        move |show: bool| hidden.update(|h| {
+            h.retain(|id| !unit_ids.contains(id));
+            if !show {
+                h.extend(unit_ids.iter().cloned());
+            }
+        })
+    };
+    let show_units = set_units.clone();
+    // the list of units can be folded; Show all and Hide all stay in reach
+    let units_open = RwSignal::new(true);
+
+    // A country without delimitation layers (Peru) would look empty: show the units.
+    let choose_country = move |id: String| {
+        let nothing_to_show = catalog.with_value(|c| c.map_layers(&id, &hidden.get_untracked()).is_empty());
+        if nothing_to_show {
+            show_units(true);
+        }
+        country.set(id);
+    };
+
     let downloads = move || {
         let selected = country.get();
         catalog.with_value(|c| {
-            c.layers
-                .iter()
+            c.group("delimitation")
                 .map(|l| match l.file(&selected) {
                     Some(f) => download_link(l.name.clone(), f).into_any(),
                     None => view! {
@@ -111,6 +149,26 @@ fn App() -> impl IntoView {
                     .into_any(),
                 })
                 .collect_view()
+        })
+    };
+
+    let unit_downloads = move || {
+        let selected = country.get();
+        catalog.with_value(|c| {
+            let all = if selected == ALL {
+                Some(&c.all_units.full)
+            } else {
+                c.all_units.parts.iter().find(|f| f.country == selected)
+            };
+            view! {
+                {all.map(|f| download_link("All bioclimatic units".to_string(), f))}
+                <details>
+                    <summary>"One unit at a time"</summary>
+                    {c.group(UNITS)
+                        .filter_map(|l| l.file(&selected).map(|f| download_link(l.name.clone(), f)))
+                        .collect_view()}
+                </details>
+            }
         })
     };
 
@@ -126,10 +184,11 @@ fn App() -> impl IntoView {
                 <div class="buttons">
                     {options.into_iter().map(|(id, name)| {
                         let (current, chosen) = (id.clone(), id);
+                        let choose_country = choose_country.clone();
                         view! {
                             <button
                                 class:active=move || country.get() == current
-                                on:click=move |_| country.set(chosen.clone())
+                                on:click=move |_| choose_country(chosen.clone())
                             >{name}</button>
                         }
                     }).collect_view()}
@@ -137,8 +196,8 @@ fn App() -> impl IntoView {
             </section>
 
             <section>
-                <h2>"Layers"</h2>
-                {catalog.with_value(|c| c.layers.clone()).into_iter().map(toggle).collect_view()}
+                <h2>"Delimitation"</h2>
+                {catalog.with_value(|c| c.group("delimitation").cloned().collect::<Vec<_>>()).into_iter().map(toggle).collect_view()}
                 <div class="buttons">
                     <button class:active=move || basemap.get() == "satellite" on:click=move |_| basemap.set("satellite")>"Satellite"</button>
                     <button class:active=move || basemap.get() == "streets" on:click=move |_| basemap.set("streets")>"Streets"</button>
@@ -146,8 +205,30 @@ fn App() -> impl IntoView {
             </section>
 
             <section>
+                <h2>
+                    <button
+                        class="fold"
+                        aria-expanded=move || units_open.get().to_string()
+                        aria-controls="unit-list"
+                        on:click=move |_| units_open.update(|open| *open = !*open)
+                    >
+                        "Bioclimatic units and associated vegetation types"
+                    </button>
+                </h2>
+                <div class="buttons spaced">
+                    <button on:click={let set_units = set_units.clone(); move |_| set_units(true)}>"Show all"</button>
+                    <button on:click={let set_units = set_units.clone(); move |_| set_units(false)}>"Hide all"</button>
+                </div>
+                <div id="unit-list" hidden=move || !units_open.get()>
+                    {catalog.with_value(|c| c.group(UNITS).cloned().collect::<Vec<_>>()).into_iter().map(toggle).collect_view()}
+                    <p class="hint">"Ranges: 5th to 95th percentile across the four countries. Names are an interpretation of climate and elevation, not observed vegetation."</p>
+                </div>
+            </section>
+
+            <section>
                 <h2>"Download (GeoJSON, WGS 84)"</h2>
                 {downloads}
+                {unit_downloads}
             </section>
 
             <section class="notes">

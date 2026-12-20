@@ -6,6 +6,23 @@ pub struct Catalog {
     pub citation: String,
     pub countries: Vec<Country>,
     pub layers: Vec<Layer>,
+    pub all_units: Bundle,
+}
+
+/// A download with every bioclimatic unit in one file.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Bundle {
+    pub full: LayerFile,
+    pub parts: Vec<LayerFile>,
+}
+
+/// 5th and 95th percentile of each variable inside a unit.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Ranges {
+    pub elevation_m: [i32; 2],
+    pub temperature_c: [i32; 2],
+    pub precipitation_mm: [i32; 2],
+    pub pet_mm: [i32; 2],
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -17,9 +34,15 @@ pub struct Country {
 #[derive(Debug, Clone, Deserialize)]
 pub struct Layer {
     pub id: String,
+    /// "delimitation" or "units"
+    pub group: String,
     pub name: String,
     pub color: String,
     pub description: String,
+    pub ranges: Option<Ranges>,
+    /// Caveat shown with the layer.
+    #[serde(default)]
+    pub note: Option<String>,
     pub full: LayerFile,
     pub parts: Vec<LayerFile>,
 }
@@ -42,7 +65,11 @@ pub const ALL: &str = "full";
 pub struct MapLayer {
     pub url: String,
     pub color: String,
+    pub underneath: bool,
 }
+
+/// Group of the layers drawn underneath the delimitation.
+pub const UNITS: &str = "units";
 
 pub fn load() -> Catalog {
     serde_json::from_str(include_str!("catalog.json")).expect("catalog.json is not valid")
@@ -69,15 +96,31 @@ impl Catalog {
                 l.parts
                     .iter()
                     .filter(|f| country == ALL || f.country == country)
-                    .map(|f| MapLayer { url: f.map.clone(), color: l.color.clone() })
+                    .map(|f| MapLayer {
+                        url: f.map.clone(),
+                        color: l.color.clone(),
+                        underneath: l.group == UNITS,
+                    })
             })
             .collect()
     }
 
-    /// Bounding box that contains every layer of the selection.
-    pub fn bounds(&self, country: &str) -> [f64; 4] {
+    pub fn group<'a>(&'a self, group: &'a str) -> impl Iterator<Item = &'a Layer> {
+        self.layers.iter().filter(move |l| l.group == group)
+    }
+
+    pub fn any_unit_visible(&self, hidden: &[String]) -> bool {
+        self.group(UNITS).any(|l| !hidden.contains(&l.id))
+    }
+
+    /// Bounding box of the selection. The units cover whole countries, so they only
+    /// widen the view when some are visible or the country has nothing else.
+    pub fn bounds(&self, country: &str, hidden: &[String]) -> [f64; 4] {
+        let with_units = self.any_unit_visible(hidden)
+            || !self.layers.iter().any(|l| l.group != UNITS && l.file(country).is_some());
         self.layers
             .iter()
+            .filter(|l| with_units || l.group != UNITS)
             .filter_map(|l| l.file(country))
             .map(|f| f.bbox)
             .reduce(|a, b| [a[0].min(b[0]), a[1].min(b[1]), a[2].max(b[2]), a[3].max(b[3])])
@@ -92,12 +135,16 @@ mod tests {
 
     #[test]
     fn every_file_in_the_catalog_exists() {
-        for layer in load().layers {
+        let catalog = load();
+        for layer in &catalog.layers {
             for f in layer.parts.iter().chain([&layer.full]) {
                 for path in [&f.map, &f.download] {
                     assert!(Path::new("public").join(path).is_file(), "missing {path}");
                 }
             }
+        }
+        for f in catalog.all_units.parts.iter().chain([&catalog.all_units.full]) {
+            assert!(Path::new("public").join(&f.download).is_file(), "missing {}", f.download);
         }
     }
 
@@ -112,9 +159,12 @@ mod tests {
     #[test]
     fn filter_by_country_and_hide_layers() {
         let c = load();
-        assert_eq!(c.map_layers(ALL, &[]).len(), 5);
-        assert_eq!(c.map_layers("colombia", &[]).len(), 1);
-        assert_eq!(c.map_layers("ecuador", &[]).len(), 2);
-        assert_eq!(c.map_layers("ecuador", &["transition".into()]).len(), 1);
+        let units: Vec<String> = c.group(UNITS).map(|l| l.id.clone()).collect();
+        assert_eq!(units.len(), 6);
+        assert_eq!(c.map_layers(ALL, &units).len(), 5);
+        assert_eq!(c.map_layers("colombia", &units).len(), 1);
+        assert_eq!(c.map_layers("ecuador", &units).len(), 2);
+        assert!(c.map_layers("peru", &units).is_empty());
+        assert_eq!(c.map_layers("peru", &[]).len(), 6);
     }
 }

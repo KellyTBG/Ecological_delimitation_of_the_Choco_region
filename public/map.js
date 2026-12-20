@@ -32,7 +32,13 @@
     };
     row("Layer", p.zone);
     row("Country", p.country);
+    const number = (v) => Math.max(0, v).toLocaleString("en-US");
     row("Area", `${Number(p.area_km2).toLocaleString("en-US", { maximumFractionDigits: 0 })} km²`);
+    for (const [key, label, unit] of [["elevation_m", "Elevation", "m"], ["temperature_c", "Temperature", "°C"],
+      ["precipitation_mm", "Precipitation", "mm/yr"], ["pet_mm", "Potential evapotranspiration", "mm/yr"]]) {
+      if (p[key]) row(label, `${number(p[key][0])}–${number(p[key][1])} ${unit}`);
+    }
+    if (p.note) row("Note", p.note);
     return box;
   };
 
@@ -54,16 +60,18 @@
       for (const [url, layer] of drawn) {
         if (!wanted.has(url)) { layer.remove(); drawn.delete(url); }
       }
-      for (const { url, color } of state.layers) {
+      for (const { url, color, underneath } of state.layers) {
         if (drawn.has(url)) continue;
         load(url).then((geojson) => {
           // the state may have changed while downloading
           if (drawn.has(url) || !latest.layers.some((l) => l.url === url)) return;
           const layer = L.geoJSON(geojson, {
-            style: { color, weight: 1, fillColor: color, fillOpacity: 0.45 },
+            style: { color, weight: underneath ? 0 : 2, fillColor: color, fillOpacity: underneath ? 0.7 : 0.25 },
             onEachFeature: (f, l) => l.bindPopup(popup(f.properties)),
           }).addTo(map);
           drawn.set(url, layer);
+          // one shared canvas: keep the units below the delimitation, whatever loads first
+          if (underneath) layer.bringToBack();
         }).catch((e) => console.error("Could not load the layer", e));
       }
       if (state.bounds !== currentBounds) {
