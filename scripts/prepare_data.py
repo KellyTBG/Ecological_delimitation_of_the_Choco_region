@@ -26,6 +26,13 @@ BOUNDARIES_URL = ("https://raw.githubusercontent.com/nvkelso/natural-earth-vecto
                   "v5.1.2/geojson/ne_10m_admin_0_countries.geojson")
 
 COUNTRIES = {"colombia": ("COL", "Colombia"), "ecuador": ("ECU", "Ecuador"), "panama": ("PAN", "Panama"), "peru": ("PER", "Peru")}
+# departments (Colombia, Peru) and provinces (Ecuador, Panama): geoBoundaries gbOpen, pinned snapshot
+ADMIN1_URL = ("https://www.geoboundaries.org/data/snapshots/"
+              "1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/"
+              "gbOpen/{0}/ADM1/geoBoundaries-{0}-ADM1.geojson")
+ADMIN1_NAMES = {"Distrito Capital de Bogotá": "Bogotá D.C.", "Manabi": "Manabí", "Sucumbios": "Sucumbíos",
+                "Colón Province": "Colón", "Ancash": "Áncash", "El Callao": "Callao",
+                "Municipalidad Metropolitana de Lima": "Lima Metropolitana"}
 EQUAL_AREA = 6933        # equal-area projection used to compute km²
 UNIT_NOTES = {2: ("Includes transitional areas: about half of this unit in Panama and Peru receives "
                   "1800–2000 mm per year, close to the humid forest threshold. Holdridge-based definitions "
@@ -60,6 +67,20 @@ def boundaries():
     return {k: world.loc[world.ADM0_A3 == a3].union_all() for k, (a3, _) in COUNTRIES.items()}
 
 
+def departments():
+    """First-level divisions of each country: {country: {name: geometry}}."""
+    result = {}
+    for k, (a3, _) in COUNTRIES.items():
+        path = BOUNDARIES.parent / f"geoBoundaries-{a3}-ADM1.geojson"
+        if not path.exists():
+            urllib.request.urlretrieve(ADMIN1_URL.format(a3), path)
+        table = gpd.read_file(path).to_crs(4326)
+        geoms = shapely.coverage_simplify(shapely.make_valid(table.geometry.values), 0.002)
+        names = [ADMIN1_NAMES.get(n, n.removeprefix("Provincia de ")) for n in table.shapeName]
+        result[k] = {n: polygons(shapely.make_valid(g)) for n, g in zip(names, geoms)}
+    return result
+
+
 def split_by_country(geom, countries):
     """Splits a geometry by country without losing area: whatever falls outside the
     Natural Earth borders (shorelines, coast) goes to the nearest country."""
@@ -90,8 +111,9 @@ def layer_file(layer, country, features, with_map=True):
     map_copy = MAP / f"{layer}_{country}.geojson"
     if with_map:
         tolerance = SIMPLIFICATION if layer in ("region", "transition") else 5 * SIMPLIFICATION
-        simplified = [(p, polygons(shapely.simplify(g, tolerance, preserve_topology=True)))
-                      for p, g in features]
+        # simplified together, so neighbouring departments keep a shared border
+        geoms = shapely.coverage_simplify([g for _, g in features], tolerance)
+        simplified = [(p, polygons(shapely.make_valid(g))) for (p, _), g in zip(features, geoms)]
         write_geojson(map_copy, simplified, 5)
     bbox = shapely.total_bounds([g for _, g in features])
     return {"country": country,
@@ -142,6 +164,8 @@ def main():
     with open(SOURCE / "bioclimatic_units.geojson", encoding="utf-8") as f:
         source = [feature["properties"] for feature in json.load(f)["features"]]
     by_country = {k: [] for k in COUNTRIES}
+    admin1 = departments()
+    found = {k: {} for k in COUNTRIES}     # departments that hold some unit, with their bounds
     for props, geom in zip(source, units.geometry):
         whole = polygons(shapely.make_valid(geom))
         split = split_by_country(whole, countries)
@@ -149,17 +173,29 @@ def main():
         assert abs(km2(whole) - covered) / km2(whole) < 1e-3, f"{props['name']}: area lost in the split"
         ranges = {k: props[k] for k in ("elevation_m", "temperature_c", "precipitation_mm", "pet_mm")}
         note = UNIT_NOTES.get(props["unit"])
-        features = {k: ({"unit": props["unit"], "zone": props["name"], "country": COUNTRIES[k][1],
-                         "area_km2": round(km2(split[k]), 1), "color": UNIT_COLORS[props["unit"] - 1],
-                         **ranges, **({"note": note} if note else {}), "citation": CITATION}, split[k]) for k in COUNTRIES if k in split}
-        for k, feature in features.items():
-            by_country[k].append(feature)
+        features = {}
+        for k in (k for k in COUNTRIES if k in split):
+            pieces = split_by_country(split[k], admin1[k])
+            covered = sum(km2(g) for g in pieces.values())
+            assert abs(km2(split[k]) - covered) / km2(split[k]) < 5e-3, f"{props['name']}, {k}: area lost by department"
+            features[k] = [({"unit": props["unit"], "zone": props["name"], "country": COUNTRIES[k][1],
+                             "department": name, "area_km2": round(km2(pieces[name]), 1),
+                             "color": UNIT_COLORS[props["unit"] - 1], **ranges,
+                             **({"note": note} if note else {}), "citation": CITATION}, pieces[name])
+                           for name in sorted(pieces)]
+            by_country[k].extend(features[k])
+            for p, g in features[k]:
+                box = shapely.total_bounds(g)
+                old = found[k].get(p["department"], box)
+                found[k][p["department"]] = [*np.minimum(old[:2], box[:2]), *np.maximum(old[2:], box[2:])]
         slug = f"unit{props['unit']}"
         catalog["layers"].append({
             "id": slug, "group": "units", "name": props["name"], "color": UNIT_COLORS[props["unit"] - 1],
             "description": "", "ranges": ranges, "note": note,
-            "full": layer_file(slug, "full", list(features.values())),
-            "parts": [layer_file(slug, k, [f]) for k, f in features.items()]})
+            "full": layer_file(slug, "full", [f for v in features.values() for f in v]),
+            "parts": [layer_file(slug, k, v) for k, v in features.items()]})
+    catalog["departments"] = {k: [{"name": n, "bbox": [round(float(x), 4) for x in box]}
+                                  for n, box in sorted(v.items())] for k, v in found.items()}
     catalog["all_units"] = {
         "full": layer_file("units", "full", [f for v in by_country.values() for f in v], with_map=False),
         "parts": [layer_file("units", k, v, with_map=False) for k, v in by_country.items()]}

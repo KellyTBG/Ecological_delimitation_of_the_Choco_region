@@ -159,8 +159,8 @@
         "country": "full",
         "map": "data/map/unit1_full.geojson",
         "download": "data/downloads/choco_unit1_full.geojson",
-        "area_km2": 1364464,
-        "bytes": 950303,
+        "area_km2": 1364465,
+        "bytes": 1670424,
         "bbox": [
           -83.05,
           -13.7083,
@@ -174,7 +174,7 @@
           "map": "data/map/unit1_colombia.geojson",
           "download": "data/downloads/choco_unit1_colombia.geojson",
           "area_km2": 771516,
-          "bytes": 458420,
+          "bytes": 989559,
           "bbox": [
             -79.0083,
             -4.375,
@@ -187,7 +187,7 @@
           "map": "data/map/unit1_ecuador.geojson",
           "download": "data/downloads/choco_unit1_ecuador.geojson",
           "area_km2": 80932,
-          "bytes": 79525,
+          "bytes": 141735,
           "bbox": [
             -79.7833,
             -3.175,
@@ -200,7 +200,7 @@
           "map": "data/map/unit1_panama.geojson",
           "download": "data/downloads/choco_unit1_panama.geojson",
           "area_km2": 43717,
-          "bytes": 158963,
+          "bytes": 256275,
           "bbox": [
             -83.05,
             7.2083,
@@ -213,7 +213,7 @@
           "map": "data/map/unit1_peru.geojson",
           "download": "data/downloads/choco_unit1_peru.geojson",
           "area_km2": 468299,
-          "bytes": 253518,
+          "bytes": 282978,
           "bbox": [
             -78.5542,
             -13.7083,
@@ -252,8 +252,8 @@
         "country": "full",
         "map": "data/map/unit2_full.geojson",
         "download": "data/downloads/choco_unit2_full.geojson",
-        "area_km2": 344869,
-        "bytes": 622414,
+        "area_km2": 344870,
+        "bytes": 895403,
         "bbox": [
           -81.0,
           -12.9583,
@@ -267,7 +267,7 @@
           "map": "data/map/unit2_colombia.geojson",
           "download": "data/downloads/choco_unit2_colombia.geojson",
           "area_km2": 123778,
-          "bytes": 196306,
+          "bytes": 360967,
           "bbox": [
             -77.5583,
             1.4833,
@@ -280,7 +280,7 @@
           "map": "data/map/unit2_ecuador.geojson",
           "download": "data/downloads/choco_unit2_ecuador.geojson",
           "area_km2": 41940,
-          "bytes": 138317,
+          "bytes": 184419,
           "bbox": [
             -81.0,
             -4.4815,
@@ -293,7 +293,7 @@
           "map": "data/map/unit2_panama.geojson",
           "download": "data/downloads/choco_unit2_panama.geojson",
           "area_km2": 16481,
-          "bytes": 48634,
+          "bytes": 78658,
           "bbox": [
             -80.7917,
             7.2417,
@@ -306,7 +306,7 @@
           "map": "data/map/unit2_peru.geojson",
           "download": "data/downloads/choco_unit2_peru.geojson",
           "area_km2": 162670,
-          "bytes": 239280,
+          "bytes": 271482,
           "bbox": [
             -80.975,
             -12.9583,
@@ -345,8 +345,8 @@
         "country": "full",
         "map": "data/map/unit3_full.geojson",
         "download": "data/downloads/choco_unit3_full.geojson",
-        "area_km2": 70315,
-        "bytes": 1007290,
+        "area_km2": 70314,
+        "bytes": 1119636,
         "bbox": [
           -82.9375,
           -14.1083,
@@ -360,7 +360,7 @@
           "map": "data/map/unit3_colombia.geojson",
           "download": "data/downloads/choco_unit3_colombia.geojson",
           "area_km2": 20860,
-          "bytes": 427292,
+          "bytes": 466397,
           "bbox": [
             -78.45,
             0.3342,
@@ -373,7 +373,7 @@
           "map": "data/map/unit3_ecuador.geojson",
           "download": "data/downloads/choco_unit3_ecuador.geojson",
           "area_km2": 20747,
-          "bytes": 141644,
+          "bytes": 179232,
           "bbox": [
             -79.8167,
             -4.4625,
@@ -386,7 +386,7 @@
           "map": "data/map/unit3_panama.geojson",
           "download": "data/downloads/choco_unit3_panama.geojson",
           "area_km2": 8377,
-          "bytes": 112465,
+          "bytes": 129745,
           "bbox": [
             -82.9375,
             7.2417,
@@ -399,7 +399,7 @@
           "map": "data/map/unit3_peru.geojson",
           "download": "data/downloads/choco_unit3_peru.geojson",
           "area_km2": 20331,
-          "bytes": 326012,
+          "bytes": 344385,
           "bbox": [
             -78.6824,
             -14.1083,
@@ -439,7 +439,7 @@
         "map": "data/map/unit4_full.geojson",
         "download": "data/downloads/choco_unit4_full.geojson",
         "area_km2": 149592,
-        "bytes": 948742,
+        "bytes": 1173810,
         "bbox": [
           -82.9375,
           -14.35,
@@ -453,7 +453,7 @@
           "map": "data/map/unit4_colombia.geojson",
           "download": "data/downloads/choco_unit4_colombia.geojson",
           "area_km2": 97659,
-          "bytes": 526948,
+          "bytes": 692688,
           "bbox": [
             -78.3292,
             0.3706,
@@ -466,7 +466,7 @@
           "map": "data/map/unit4_ecuador.geojson",
           "download": "data/downloads/choco_unit4_ecuador.geojson",
           "area_km2": 22106,
-          "bytes": 126432,
+          "bytes": 152883,
           "bbox": [
             -79.2458,
             -4.5667,
@@ -479,7 +479,7 @@
           "map": "data/map/unit4_panama.geojson",
           "download": "data/downloads/choco_unit4_panama.geojson",
           "area_km2": 5170,
-          "bytes": 39273,
+          "bytes": 54221,
           "bbox": [
             -82.9375,
             7.275,
@@ -492,7 +492,7 @@
           "map": "data/map/unit4_peru.geojson",
           "download": "data/downloads/choco_unit4_peru.geojson",
           "area_km2": 24657,
-          "bytes": 256212,
+          "bytes": 274141,
           "bbox": [
             -78.6814,
             -14.35,
@@ -531,8 +531,8 @@
         "country": "full",
         "map": "data/map/unit5_full.geojson",
         "download": "data/downloads/choco_unit5_full.geojson",
-        "area_km2": 693609,
-        "bytes": 988698,
+        "area_km2": 693608,
+        "bytes": 1382979,
         "bbox": [
           -80.7958,
           -18.2792,
@@ -546,7 +546,7 @@
           "map": "data/map/unit5_colombia.geojson",
           "download": "data/downloads/choco_unit5_colombia.geojson",
           "area_km2": 111306,
-          "bytes": 393069,
+          "bytes": 573607,
           "bbox": [
             -78.2083,
             0.374,
@@ -558,8 +558,8 @@
           "country": "ecuador",
           "map": "data/map/unit5_ecuador.geojson",
           "download": "data/downloads/choco_unit5_ecuador.geojson",
-          "area_km2": 68439,
-          "bytes": 89922,
+          "area_km2": 68438,
+          "bytes": 174021,
           "bbox": [
             -80.1583,
             -4.9929,
@@ -572,7 +572,7 @@
           "map": "data/map/unit5_peru.geojson",
           "download": "data/downloads/choco_unit5_peru.geojson",
           "area_km2": 513864,
-          "bytes": 505789,
+          "bytes": 635433,
           "bbox": [
             -80.7958,
             -18.2792,
@@ -612,7 +612,7 @@
         "map": "data/map/unit6_full.geojson",
         "download": "data/downloads/choco_unit6_full.geojson",
         "area_km2": 123450,
-        "bytes": 835464,
+        "bytes": 950241,
         "bbox": [
           -81.3292,
           -18.35,
@@ -626,7 +626,7 @@
           "map": "data/map/unit6_colombia.geojson",
           "download": "data/downloads/choco_unit6_colombia.geojson",
           "area_km2": 9041,
-          "bytes": 174365,
+          "bytes": 205329,
           "bbox": [
             -77.475,
             1.4792,
@@ -639,7 +639,7 @@
           "map": "data/map/unit6_ecuador.geojson",
           "download": "data/downloads/choco_unit6_ecuador.geojson",
           "area_km2": 11428,
-          "bytes": 142889,
+          "bytes": 172150,
           "bbox": [
             -80.9,
             -5.0114,
@@ -652,7 +652,7 @@
           "map": "data/map/unit6_panama.geojson",
           "download": "data/downloads/choco_unit6_panama.geojson",
           "area_km2": 114,
-          "bytes": 2945,
+          "bytes": 4976,
           "bbox": [
             -78.0417,
             8.5583,
@@ -665,7 +665,7 @@
           "map": "data/map/unit6_peru.geojson",
           "download": "data/downloads/choco_unit6_peru.geojson",
           "area_km2": 102867,
-          "bytes": 515388,
+          "bytes": 567909,
           "bbox": [
             -81.3292,
             -18.35,
@@ -676,13 +676,869 @@
       ]
     }
   ],
+  "departments": {
+    "colombia": [
+      {
+        "name": "Amazonas",
+        "bbox": [
+          -74.3876,
+          -4.375,
+          -69.3958,
+          0.0971
+        ]
+      },
+      {
+        "name": "Antioquia",
+        "bbox": [
+          -77.1278,
+          5.4186,
+          -73.8813,
+          8.8917
+        ]
+      },
+      {
+        "name": "Arauca",
+        "bbox": [
+          -72.3666,
+          6.0363,
+          -69.4294,
+          7.1042
+        ]
+      },
+      {
+        "name": "Atlántico",
+        "bbox": [
+          -75.2493,
+          10.2537,
+          -74.7183,
+          11.0833
+        ]
+      },
+      {
+        "name": "Bogotá D.C.",
+        "bbox": [
+          -74.4507,
+          3.7306,
+          -73.9862,
+          4.837
+        ]
+      },
+      {
+        "name": "Bolívar",
+        "bbox": [
+          -75.7,
+          6.9992,
+          -73.7458,
+          10.8
+        ]
+      },
+      {
+        "name": "Boyacá",
+        "bbox": [
+          -74.665,
+          4.6553,
+          -71.9507,
+          7.0555
+        ]
+      },
+      {
+        "name": "Caldas",
+        "bbox": [
+          -75.9224,
+          4.7998,
+          -74.6275,
+          5.779
+        ]
+      },
+      {
+        "name": "Caquetá",
+        "bbox": [
+          -76.3033,
+          -0.7058,
+          -71.2538,
+          2.9383
+        ]
+      },
+      {
+        "name": "Casanare",
+        "bbox": [
+          -73.0778,
+          4.2877,
+          -69.8359,
+          6.3456
+        ]
+      },
+      {
+        "name": "Cauca",
+        "bbox": [
+          -77.9259,
+          0.9585,
+          -75.7478,
+          3.3289
+        ]
+      },
+      {
+        "name": "Cesar",
+        "bbox": [
+          -74.1392,
+          7.6744,
+          -72.8875,
+          10.8677
+        ]
+      },
+      {
+        "name": "Chocó",
+        "bbox": [
+          -77.8953,
+          3.9649,
+          -76.0021,
+          8.675
+        ]
+      },
+      {
+        "name": "Cundinamarca",
+        "bbox": [
+          -74.8897,
+          3.7305,
+          -73.0526,
+          5.8372
+        ]
+      },
+      {
+        "name": "Córdoba",
+        "bbox": [
+          -76.5145,
+          7.3471,
+          -74.7809,
+          9.4333
+        ]
+      },
+      {
+        "name": "Guainía",
+        "bbox": [
+          -70.9425,
+          1.1667,
+          -66.8458,
+          4.0416
+        ]
+      },
+      {
+        "name": "Guaviare",
+        "bbox": [
+          -73.6639,
+          0.6554,
+          -69.9952,
+          2.9249
+        ]
+      },
+      {
+        "name": "Huila",
+        "bbox": [
+          -76.6243,
+          1.5523,
+          -74.413,
+          3.8432
+        ]
+      },
+      {
+        "name": "La Guajira",
+        "bbox": [
+          -73.6649,
+          10.3968,
+          -71.1167,
+          12.4583
+        ]
+      },
+      {
+        "name": "Magdalena",
+        "bbox": [
+          -74.9466,
+          8.9365,
+          -73.5418,
+          11.35
+        ]
+      },
+      {
+        "name": "Meta",
+        "bbox": [
+          -74.9355,
+          1.6177,
+          -71.0775,
+          4.8991
+        ]
+      },
+      {
+        "name": "Nariño",
+        "bbox": [
+          -79.0083,
+          0.3342,
+          -76.8339,
+          2.6292
+        ]
+      },
+      {
+        "name": "Norte de Santander",
+        "bbox": [
+          -73.633,
+          6.8722,
+          -72.0489,
+          9.2875
+        ]
+      },
+      {
+        "name": "Putumayo",
+        "bbox": [
+          -77.275,
+          -0.7818,
+          -73.8413,
+          1.4673
+        ]
+      },
+      {
+        "name": "Quindío",
+        "bbox": [
+          -75.8956,
+          4.0753,
+          -75.3833,
+          4.7214
+        ]
+      },
+      {
+        "name": "Risaralda",
+        "bbox": [
+          -76.2114,
+          4.6632,
+          -75.3755,
+          5.5676
+        ]
+      },
+      {
+        "name": "Santander",
+        "bbox": [
+          -74.5289,
+          5.7076,
+          -72.4778,
+          8.145
+        ]
+      },
+      {
+        "name": "Sucre",
+        "bbox": [
+          -75.7044,
+          8.2779,
+          -74.5326,
+          10.1455
+        ]
+      },
+      {
+        "name": "Tolima",
+        "bbox": [
+          -76.1057,
+          2.8711,
+          -74.4748,
+          5.319
+        ]
+      },
+      {
+        "name": "Valle del Cauca",
+        "bbox": [
+          -77.5333,
+          3.0912,
+          -75.7072,
+          5.0472
+        ]
+      },
+      {
+        "name": "Vaupés",
+        "bbox": [
+          -72.0332,
+          -1.2279,
+          -69.1167,
+          2.0801
+        ]
+      },
+      {
+        "name": "Vichada",
+        "bbox": [
+          -71.0779,
+          2.7372,
+          -67.4042,
+          6.325
+        ]
+      }
+    ],
+    "ecuador": [
+      {
+        "name": "Azuay",
+        "bbox": [
+          -79.7604,
+          -3.6254,
+          -78.4237,
+          -2.5638
+        ]
+      },
+      {
+        "name": "Bolívar",
+        "bbox": [
+          -79.3935,
+          -2.1948,
+          -78.8458,
+          -1.1496
+        ]
+      },
+      {
+        "name": "Carchi",
+        "bbox": [
+          -78.5445,
+          0.3629,
+          -77.5331,
+          1.1957
+        ]
+      },
+      {
+        "name": "Cañar",
+        "bbox": [
+          -79.5228,
+          -2.8412,
+          -78.5684,
+          -2.2362
+        ]
+      },
+      {
+        "name": "Chimborazo",
+        "bbox": [
+          -79.251,
+          -2.5539,
+          -78.3596,
+          -1.4307
+        ]
+      },
+      {
+        "name": "Cotopaxi",
+        "bbox": [
+          -79.3364,
+          -1.2149,
+          -78.3907,
+          -0.3356
+        ]
+      },
+      {
+        "name": "El Oro",
+        "bbox": [
+          -80.307,
+          -3.9083,
+          -79.3603,
+          -3.0487
+        ]
+      },
+      {
+        "name": "Esmeraldas",
+        "bbox": [
+          -80.1,
+          0.0754,
+          -78.4289,
+          1.4417
+        ]
+      },
+      {
+        "name": "Guayas",
+        "bbox": [
+          -80.5603,
+          -3.0709,
+          -79.1182,
+          -0.8342
+        ]
+      },
+      {
+        "name": "Imbabura",
+        "bbox": [
+          -79.2751,
+          0.1268,
+          -77.8092,
+          0.887
+        ]
+      },
+      {
+        "name": "Loja",
+        "bbox": [
+          -80.5141,
+          -4.9673,
+          -79.0977,
+          -3.3358
+        ]
+      },
+      {
+        "name": "Los Ríos",
+        "bbox": [
+          -79.8756,
+          -2.1318,
+          -79.0898,
+          -0.5398
+        ]
+      },
+      {
+        "name": "Manabí",
+        "bbox": [
+          -80.9083,
+          -1.954,
+          -79.4006,
+          0.4
+        ]
+      },
+      {
+        "name": "Morona Santiago",
+        "bbox": [
+          -78.9453,
+          -3.5865,
+          -76.7223,
+          -1.4454
+        ]
+      },
+      {
+        "name": "Napo",
+        "bbox": [
+          -78.4253,
+          -1.2422,
+          -77.0347,
+          0.0392
+        ]
+      },
+      {
+        "name": "Orellana",
+        "bbox": [
+          -77.6201,
+          -1.5488,
+          -75.2273,
+          -0.0363
+        ]
+      },
+      {
+        "name": "Pastaza",
+        "bbox": [
+          -78.1751,
+          -2.5868,
+          -75.5826,
+          -0.9971
+        ]
+      },
+      {
+        "name": "Pichincha",
+        "bbox": [
+          -79.375,
+          -0.7109,
+          -77.8433,
+          0.3294
+        ]
+      },
+      {
+        "name": "Santa Elena",
+        "bbox": [
+          -81.0,
+          -2.5075,
+          -80.2269,
+          -1.6656
+        ]
+      },
+      {
+        "name": "Santo Domingo de los Tsáchilas",
+        "bbox": [
+          -79.6271,
+          -0.6953,
+          -78.7443,
+          0.1265
+        ]
+      },
+      {
+        "name": "Sucumbíos",
+        "bbox": [
+          -77.972,
+          -0.6461,
+          -75.2556,
+          0.6612
+        ]
+      },
+      {
+        "name": "Tungurahua",
+        "bbox": [
+          -78.9402,
+          -1.5178,
+          -78.1163,
+          -0.994
+        ]
+      },
+      {
+        "name": "Zamora Chinchipe",
+        "bbox": [
+          -79.4351,
+          -5.0114,
+          -78.3748,
+          -3.3436
+        ]
+      }
+    ],
+    "panama": [
+      {
+        "name": "Bocas del Toro",
+        "bbox": [
+          -82.9375,
+          8.816,
+          -81.9926,
+          9.6167
+        ]
+      },
+      {
+        "name": "Chiriquí",
+        "bbox": [
+          -83.05,
+          7.9987,
+          -81.5301,
+          8.9223
+        ]
+      },
+      {
+        "name": "Coclé",
+        "bbox": [
+          -80.8529,
+          8.1,
+          -80.0445,
+          9.025
+        ]
+      },
+      {
+        "name": "Colón",
+        "bbox": [
+          -80.8829,
+          8.6266,
+          -79.0802,
+          9.6333
+        ]
+      },
+      {
+        "name": "Comarca Emberá-Wounaan",
+        "bbox": [
+          -78.3361,
+          7.67,
+          -77.2508,
+          8.7559
+        ]
+      },
+      {
+        "name": "Comarca Guna Yala",
+        "bbox": [
+          -79.2748,
+          8.5517,
+          -77.374,
+          9.5625
+        ]
+      },
+      {
+        "name": "Comarca Ngäbe-Buglé",
+        "bbox": [
+          -82.423,
+          8.2577,
+          -81.1582,
+          9.1833
+        ]
+      },
+      {
+        "name": "Darién",
+        "bbox": [
+          -78.5006,
+          7.2369,
+          -77.1633,
+          9.0822
+        ]
+      },
+      {
+        "name": "Herrera",
+        "bbox": [
+          -80.9551,
+          7.5312,
+          -80.3788,
+          8.1548
+        ]
+      },
+      {
+        "name": "Los Santos",
+        "bbox": [
+          -80.7069,
+          7.2333,
+          -79.9917,
+          8.0042
+        ]
+      },
+      {
+        "name": "Panamá",
+        "bbox": [
+          -79.6981,
+          8.2083,
+          -78.0574,
+          9.4806
+        ]
+      },
+      {
+        "name": "Panamá Oeste",
+        "bbox": [
+          -80.1793,
+          8.4083,
+          -79.5625,
+          9.186
+        ]
+      },
+      {
+        "name": "Veraguas",
+        "bbox": [
+          -81.8833,
+          7.2083,
+          -80.6337,
+          8.8833
+        ]
+      }
+    ],
+    "peru": [
+      {
+        "name": "Amazonas",
+        "bbox": [
+          -78.7149,
+          -6.9745,
+          -75.3787,
+          -0.9151
+        ]
+      },
+      {
+        "name": "Apurímac",
+        "bbox": [
+          -73.8432,
+          -14.8593,
+          -72.0465,
+          -13.1776
+        ]
+      },
+      {
+        "name": "Arequipa",
+        "bbox": [
+          -75.0898,
+          -17.2965,
+          -70.7944,
+          -14.6555
+        ]
+      },
+      {
+        "name": "Ayacucho",
+        "bbox": [
+          -75.12,
+          -15.6354,
+          -72.8324,
+          -12.1835
+        ]
+      },
+      {
+        "name": "Cajamarca",
+        "bbox": [
+          -79.4619,
+          -7.7336,
+          -77.7596,
+          -4.5167
+        ]
+      },
+      {
+        "name": "Callao",
+        "bbox": [
+          -77.1917,
+          -12.0786,
+          -77.0831,
+          -11.8168
+        ]
+      },
+      {
+        "name": "Cusco",
+        "bbox": [
+          -73.9792,
+          -15.4719,
+          -70.3518,
+          -11.2385
+        ]
+      },
+      {
+        "name": "Huancavelica",
+        "bbox": [
+          -75.795,
+          -14.1117,
+          -74.2756,
+          -11.9899
+        ]
+      },
+      {
+        "name": "Huánuco",
+        "bbox": [
+          -77.3218,
+          -10.483,
+          -74.5007,
+          -8.3141
+        ]
+      },
+      {
+        "name": "Ica",
+        "bbox": [
+          -76.3917,
+          -15.425,
+          -74.6645,
+          -13.0062
+        ]
+      },
+      {
+        "name": "Junín",
+        "bbox": [
+          -76.5149,
+          -12.6703,
+          -73.366,
+          -10.665
+        ]
+      },
+      {
+        "name": "La Libertad",
+        "bbox": [
+          -79.6875,
+          -8.9557,
+          -76.9108,
+          -6.9348
+        ]
+      },
+      {
+        "name": "Lambayeque",
+        "bbox": [
+          -80.6391,
+          -7.1255,
+          -79.1368,
+          -5.4855
+        ]
+      },
+      {
+        "name": "Lima",
+        "bbox": [
+          -77.8949,
+          -13.3326,
+          -75.5217,
+          -10.2861
+        ]
+      },
+      {
+        "name": "Lima Metropolitana",
+        "bbox": [
+          -77.2,
+          -12.4188,
+          -76.6322,
+          -11.5835
+        ]
+      },
+      {
+        "name": "Loreto",
+        "bbox": [
+          -77.8263,
+          -8.7012,
+          -69.9626,
+          -0.0291
+        ]
+      },
+      {
+        "name": "Madre de Dios",
+        "bbox": [
+          -72.3995,
+          -13.373,
+          -68.6542,
+          -9.9504
+        ]
+      },
+      {
+        "name": "Moquegua",
+        "bbox": [
+          -71.475,
+          -17.8197,
+          -69.9914,
+          -16.0091
+        ]
+      },
+      {
+        "name": "Pasco",
+        "bbox": [
+          -76.7368,
+          -11.1542,
+          -74.1261,
+          -9.4308
+        ]
+      },
+      {
+        "name": "Piura",
+        "bbox": [
+          -81.3292,
+          -6.4167,
+          -79.2282,
+          -4.0868
+        ]
+      },
+      {
+        "name": "Puno",
+        "bbox": [
+          -71.094,
+          -17.403,
+          -68.7958,
+          -13.0125
+        ]
+      },
+      {
+        "name": "San Martín",
+        "bbox": [
+          -77.7895,
+          -8.785,
+          -75.4968,
+          -5.3775
+        ]
+      },
+      {
+        "name": "Tacna",
+        "bbox": [
+          -71.1355,
+          -18.35,
+          -69.4667,
+          -16.7896
+        ]
+      },
+      {
+        "name": "Tumbes",
+        "bbox": [
+          -81.044,
+          -4.2085,
+          -80.165,
+          -3.4083
+        ]
+      },
+      {
+        "name": "Ucayali",
+        "bbox": [
+          -75.9535,
+          -11.4362,
+          -70.4958,
+          -7.2788
+        ]
+      },
+      {
+        "name": "Áncash",
+        "bbox": [
+          -78.6583,
+          -10.7693,
+          -76.7342,
+          -8.0562
+        ]
+      }
+    ]
+  },
   "all_units": {
     "full": {
       "country": "full",
       "map": "",
       "download": "data/downloads/choco_units_full.geojson",
-      "area_km2": 2746300,
-      "bytes": 5352706,
+      "area_km2": 2746299,
+      "bytes": 7192288,
       "bbox": [
         -83.05,
         -18.35,
@@ -696,7 +1552,7 @@
         "map": "",
         "download": "data/downloads/choco_units_colombia.geojson",
         "area_km2": 1134160,
-        "bytes": 2176195,
+        "bytes": 3288342,
         "bbox": [
           -79.0083,
           -4.375,
@@ -708,8 +1564,8 @@
         "country": "ecuador",
         "map": "",
         "download": "data/downloads/choco_units_ecuador.geojson",
-        "area_km2": 245593,
-        "bytes": 718524,
+        "area_km2": 245592,
+        "bytes": 1004235,
         "bbox": [
           -81.0,
           -5.0114,
@@ -722,7 +1578,7 @@
         "map": "",
         "download": "data/downloads/choco_units_panama.geojson",
         "area_km2": 73859,
-        "bytes": 362116,
+        "bytes": 523711,
         "bbox": [
           -83.05,
           7.2083,
@@ -734,8 +1590,8 @@
         "country": "peru",
         "map": "",
         "download": "data/downloads/choco_units_peru.geojson",
-        "area_km2": 1292688,
-        "bytes": 2095994,
+        "area_km2": 1292689,
+        "bytes": 2376123,
         "bbox": [
           -81.3292,
           -18.35,
