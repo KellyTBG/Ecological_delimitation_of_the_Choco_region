@@ -43,7 +43,7 @@ On this page, press the green **Code** button and then **Download ZIP**. Unzip t
 If you use Git, you can do this instead:
 
 ```bash
-git clone https://github.com/legut00/Ecological_delimitation_of_the_Choco_region.git
+git clone https://github.com/KellyTBG/Ecological_delimitation_of_the_Choco_region.git
 ```
 
 ### Step 3. Open a terminal inside the project folder

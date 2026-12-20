@@ -3,7 +3,7 @@ message: "If you use these data or the geoviewer, please cite the book."
 title: "Ecological delimitation of the Chocó region"
 type: dataset
 license: BSD-3-Clause
-repository-code: "https://github.com/legut00/Ecological_delimitation_of_the_Choco_region"
+repository-code: "https://github.com/KellyTBG/Ecological_delimitation_of_the_Choco_region"
 authors: &authors
   - family-names: "Bocanegra-González"
     given-names: "Kelly T."
