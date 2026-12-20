@@ -1,0 +1,8 @@
+services:
+  geoviewer:
+    build: .
+    image: choco-geoviewer:latest
+    ports:
+      # local machine only; on a server, put an HTTPS proxy in front
+      - "127.0.0.1:8080:80"
+    restart: unless-stopped

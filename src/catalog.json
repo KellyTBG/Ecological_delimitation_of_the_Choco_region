@@ -1,0 +1,748 @@
+{
+  "citation": "Bocanegra-González, K.T., Cuevas-González, J.P., Dexter, K.G. and Pennington, R.T. (2024). The genus Inga in the Chocó region. Sello Editorial Universidad del Tolima. https://repository.ut.edu.co/handle/001/3862",
+  "countries": [
+    {
+      "id": "colombia",
+      "name": "Colombia"
+    },
+    {
+      "id": "ecuador",
+      "name": "Ecuador"
+    },
+    {
+      "id": "panama",
+      "name": "Panama"
+    },
+    {
+      "id": "peru",
+      "name": "Peru"
+    }
+  ],
+  "layers": [
+    {
+      "id": "region",
+      "group": "delimitation",
+      "name": "Chocó ecological region",
+      "color": "#6a3d9a",
+      "description": "Wet forest unit delimited in the book (chapter 1).",
+      "ranges": null,
+      "full": {
+        "country": "full",
+        "map": "data/map/region_full.geojson",
+        "download": "data/downloads/choco_region_full.geojson",
+        "area_km2": 162691,
+        "bytes": 2496175,
+        "bbox": [
+          -79.7759,
+          -2.3848,
+          -73.1736,
+          9.2792
+        ]
+      },
+      "parts": [
+        {
+          "country": "colombia",
+          "map": "data/map/region_colombia.geojson",
+          "download": "data/downloads/choco_region_colombia.geojson",
+          "area_km2": 141224,
+          "bytes": 1975957,
+          "bbox": [
+            -79.0027,
+            1.1201,
+            -73.1736,
+            9.2792
+          ]
+        },
+        {
+          "country": "ecuador",
+          "map": "data/map/region_ecuador.geojson",
+          "download": "data/downloads/choco_region_ecuador.geojson",
+          "area_km2": 15546,
+          "bytes": 305968,
+          "bbox": [
+            -79.7759,
+            -2.3848,
+            -78.4144,
+            1.433
+          ]
+        },
+        {
+          "country": "panama",
+          "map": "data/map/region_panama.geojson",
+          "download": "data/downloads/choco_region_panama.geojson",
+          "area_km2": 5921,
+          "bytes": 214332,
+          "bbox": [
+            -78.4106,
+            7.2351,
+            -77.1633,
+            8.6734
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transition",
+      "group": "delimitation",
+      "name": "Transition zones",
+      "color": "#1f78b4",
+      "description": "Transitional forests of Ecuador and Panama, outside the wet unit.",
+      "ranges": null,
+      "full": {
+        "country": "full",
+        "map": "data/map/transition_full.geojson",
+        "download": "data/downloads/choco_transition_full.geojson",
+        "area_km2": 27098,
+        "bytes": 958725,
+        "bbox": [
+          -80.7944,
+          -3.6678,
+          -77.1369,
+          9.6361
+        ]
+      },
+      "parts": [
+        {
+          "country": "ecuador",
+          "map": "data/map/transition_ecuador.geojson",
+          "download": "data/downloads/choco_transition_ecuador.geojson",
+          "area_km2": 15636,
+          "bytes": 99191,
+          "bbox": [
+            -80.7944,
+            -3.6678,
+            -79.1948,
+            1.0858
+          ]
+        },
+        {
+          "country": "panama",
+          "map": "data/map/transition_panama.geojson",
+          "download": "data/downloads/choco_transition_panama.geojson",
+          "area_km2": 11462,
+          "bytes": 859575,
+          "bbox": [
+            -79.6462,
+            7.9466,
+            -77.1369,
+            9.6361
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit1",
+      "group": "units",
+      "name": "Lowland tropical humid forest",
+      "color": "#d7301f",
+      "description": "",
+      "ranges": {
+        "elevation_m": [
+          64,
+          440
+        ],
+        "temperature_c": [
+          25,
+          28
+        ],
+        "precipitation_mm": [
+          2101,
+          3984
+        ],
+        "pet_mm": [
+          1163,
+          1652
+        ]
+      },
+      "note": null,
+      "full": {
+        "country": "full",
+        "map": "data/map/unit1_full.geojson",
+        "download": "data/downloads/choco_unit1_full.geojson",
+        "area_km2": 1364464,
+        "bytes": 950303,
+        "bbox": [
+          -83.05,
+          -13.7083,
+          -66.8458,
+          11.2667
+        ]
+      },
+      "parts": [
+        {
+          "country": "colombia",
+          "map": "data/map/unit1_colombia.geojson",
+          "download": "data/downloads/choco_unit1_colombia.geojson",
+          "area_km2": 771516,
+          "bytes": 458420,
+          "bbox": [
+            -79.0083,
+            -4.375,
+            -66.8458,
+            11.2667
+          ]
+        },
+        {
+          "country": "ecuador",
+          "map": "data/map/unit1_ecuador.geojson",
+          "download": "data/downloads/choco_unit1_ecuador.geojson",
+          "area_km2": 80932,
+          "bytes": 79525,
+          "bbox": [
+            -79.7833,
+            -3.175,
+            -75.2273,
+            1.4417
+          ]
+        },
+        {
+          "country": "panama",
+          "map": "data/map/unit1_panama.geojson",
+          "download": "data/downloads/choco_unit1_panama.geojson",
+          "area_km2": 43717,
+          "bytes": 158963,
+          "bbox": [
+            -83.05,
+            7.2083,
+            -77.1633,
+            9.6333
+          ]
+        },
+        {
+          "country": "peru",
+          "map": "data/map/unit1_peru.geojson",
+          "download": "data/downloads/choco_unit1_peru.geojson",
+          "area_km2": 468299,
+          "bytes": 253518,
+          "bbox": [
+            -78.5542,
+            -13.7083,
+            -68.6833,
+            -0.0291
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit2",
+      "group": "units",
+      "name": "Tropical dry forest and savannas",
+      "color": "#fd8d3c",
+      "description": "",
+      "ranges": {
+        "elevation_m": [
+          10,
+          615
+        ],
+        "temperature_c": [
+          24,
+          28
+        ],
+        "precipitation_mm": [
+          373,
+          1964
+        ],
+        "pet_mm": [
+          1191,
+          2040
+        ]
+      },
+      "note": "Includes transitional areas: about half of this unit in Panama and Peru receives 1800–2000 mm per year, close to the humid forest threshold. Holdridge-based definitions of tropical dry forest use 700–2000 mm (Espinal 1985); the driest parts fall below that range.",
+      "full": {
+        "country": "full",
+        "map": "data/map/unit2_full.geojson",
+        "download": "data/downloads/choco_unit2_full.geojson",
+        "area_km2": 344869,
+        "bytes": 622414,
+        "bbox": [
+          -81.0,
+          -12.9583,
+          -68.6542,
+          12.4583
+        ]
+      },
+      "parts": [
+        {
+          "country": "colombia",
+          "map": "data/map/unit2_colombia.geojson",
+          "download": "data/downloads/choco_unit2_colombia.geojson",
+          "area_km2": 123778,
+          "bytes": 196306,
+          "bbox": [
+            -77.5583,
+            1.4833,
+            -69.8667,
+            12.4583
+          ]
+        },
+        {
+          "country": "ecuador",
+          "map": "data/map/unit2_ecuador.geojson",
+          "download": "data/downloads/choco_unit2_ecuador.geojson",
+          "area_km2": 41940,
+          "bytes": 138317,
+          "bbox": [
+            -81.0,
+            -4.4815,
+            -79.175,
+            1.0792
+          ]
+        },
+        {
+          "country": "panama",
+          "map": "data/map/unit2_panama.geojson",
+          "download": "data/downloads/choco_unit2_panama.geojson",
+          "area_km2": 16481,
+          "bytes": 48634,
+          "bbox": [
+            -80.7917,
+            7.2417,
+            -77.45,
+            9.225
+          ]
+        },
+        {
+          "country": "peru",
+          "map": "data/map/unit2_peru.geojson",
+          "download": "data/downloads/choco_unit2_peru.geojson",
+          "area_km2": 162670,
+          "bytes": 239280,
+          "bbox": [
+            -80.975,
+            -12.9583,
+            -68.6542,
+            -3.4083
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit3",
+      "group": "units",
+      "name": "Foothill humid forest",
+      "color": "#8fd19e",
+      "description": "",
+      "ranges": {
+        "elevation_m": [
+          452,
+          979
+        ],
+        "temperature_c": [
+          22,
+          24
+        ],
+        "precipitation_mm": [
+          2100,
+          5027
+        ],
+        "pet_mm": [
+          1052,
+          1560
+        ]
+      },
+      "note": null,
+      "full": {
+        "country": "full",
+        "map": "data/map/unit3_full.geojson",
+        "download": "data/downloads/choco_unit3_full.geojson",
+        "area_km2": 70315,
+        "bytes": 1007290,
+        "bbox": [
+          -82.9375,
+          -14.1083,
+          -68.9083,
+          11.25
+        ]
+      },
+      "parts": [
+        {
+          "country": "colombia",
+          "map": "data/map/unit3_colombia.geojson",
+          "download": "data/downloads/choco_unit3_colombia.geojson",
+          "area_km2": 20860,
+          "bytes": 427292,
+          "bbox": [
+            -78.45,
+            0.3342,
+            -71.825,
+            11.25
+          ]
+        },
+        {
+          "country": "ecuador",
+          "map": "data/map/unit3_ecuador.geojson",
+          "download": "data/downloads/choco_unit3_ecuador.geojson",
+          "area_km2": 20747,
+          "bytes": 141644,
+          "bbox": [
+            -79.8167,
+            -4.4625,
+            -77.1917,
+            1.1225
+          ]
+        },
+        {
+          "country": "panama",
+          "map": "data/map/unit3_panama.geojson",
+          "download": "data/downloads/choco_unit3_panama.geojson",
+          "area_km2": 8377,
+          "bytes": 112465,
+          "bbox": [
+            -82.9375,
+            7.2417,
+            -77.183,
+            9.575
+          ]
+        },
+        {
+          "country": "peru",
+          "map": "data/map/unit3_peru.geojson",
+          "download": "data/downloads/choco_unit3_peru.geojson",
+          "area_km2": 20331,
+          "bytes": 326012,
+          "bbox": [
+            -78.6824,
+            -14.1083,
+            -68.9083,
+            -3.075
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit4",
+      "group": "units",
+      "name": "Montane humid forest and cloud forest",
+      "color": "#1b7837",
+      "description": "",
+      "ranges": {
+        "elevation_m": [
+          1044,
+          3272
+        ],
+        "temperature_c": [
+          9,
+          23
+        ],
+        "precipitation_mm": [
+          2041,
+          3851
+        ],
+        "pet_mm": [
+          1027,
+          1528
+        ]
+      },
+      "note": null,
+      "full": {
+        "country": "full",
+        "map": "data/map/unit4_full.geojson",
+        "download": "data/downloads/choco_unit4_full.geojson",
+        "area_km2": 149592,
+        "bytes": 948742,
+        "bbox": [
+          -82.9375,
+          -14.35,
+          -68.8333,
+          11.225
+        ]
+      },
+      "parts": [
+        {
+          "country": "colombia",
+          "map": "data/map/unit4_colombia.geojson",
+          "download": "data/downloads/choco_unit4_colombia.geojson",
+          "area_km2": 97659,
+          "bytes": 526948,
+          "bbox": [
+            -78.3292,
+            0.3706,
+            -71.8458,
+            11.225
+          ]
+        },
+        {
+          "country": "ecuador",
+          "map": "data/map/unit4_ecuador.geojson",
+          "download": "data/downloads/choco_unit4_ecuador.geojson",
+          "area_km2": 22106,
+          "bytes": 126432,
+          "bbox": [
+            -79.2458,
+            -4.5667,
+            -77.3417,
+            1.0418
+          ]
+        },
+        {
+          "country": "panama",
+          "map": "data/map/unit4_panama.geojson",
+          "download": "data/downloads/choco_unit4_panama.geojson",
+          "area_km2": 5170,
+          "bytes": 39273,
+          "bbox": [
+            -82.9375,
+            7.275,
+            -77.2125,
+            9.4583
+          ]
+        },
+        {
+          "country": "peru",
+          "map": "data/map/unit4_peru.geojson",
+          "download": "data/downloads/choco_unit4_peru.geojson",
+          "area_km2": 24657,
+          "bytes": 256212,
+          "bbox": [
+            -78.6814,
+            -14.35,
+            -68.8333,
+            -3.0875
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit5",
+      "group": "units",
+      "name": "Andean forest and high-mountain vegetation",
+      "color": "#8c6d4f",
+      "description": "",
+      "ranges": {
+        "elevation_m": [
+          1203,
+          4696
+        ],
+        "temperature_c": [
+          2,
+          22
+        ],
+        "precipitation_mm": [
+          78,
+          1825
+        ],
+        "pet_mm": [
+          945,
+          1796
+        ]
+      },
+      "note": null,
+      "full": {
+        "country": "full",
+        "map": "data/map/unit5_full.geojson",
+        "download": "data/downloads/choco_unit5_full.geojson",
+        "area_km2": 693609,
+        "bytes": 988698,
+        "bbox": [
+          -80.7958,
+          -18.2792,
+          -68.7958,
+          11.1417
+        ]
+      },
+      "parts": [
+        {
+          "country": "colombia",
+          "map": "data/map/unit5_colombia.geojson",
+          "download": "data/downloads/choco_unit5_colombia.geojson",
+          "area_km2": 111306,
+          "bytes": 393069,
+          "bbox": [
+            -78.2083,
+            0.374,
+            -71.9417,
+            11.1417
+          ]
+        },
+        {
+          "country": "ecuador",
+          "map": "data/map/unit5_ecuador.geojson",
+          "download": "data/downloads/choco_unit5_ecuador.geojson",
+          "area_km2": 68439,
+          "bytes": 89922,
+          "bbox": [
+            -80.1583,
+            -4.9929,
+            -77.3583,
+            0.9917
+          ]
+        },
+        {
+          "country": "peru",
+          "map": "data/map/unit5_peru.geojson",
+          "download": "data/downloads/choco_unit5_peru.geojson",
+          "area_km2": 513864,
+          "bytes": 505789,
+          "bbox": [
+            -80.7958,
+            -18.2792,
+            -68.7958,
+            -3.85
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit6",
+      "group": "units",
+      "name": "Desert vegetation and coastal arid scrub",
+      "color": "#f3df7a",
+      "description": "",
+      "ranges": {
+        "elevation_m": [
+          13,
+          965
+        ],
+        "temperature_c": [
+          18,
+          24
+        ],
+        "precipitation_mm": [
+          2,
+          1827
+        ],
+        "pet_mm": [
+          1190,
+          1780
+        ]
+      },
+      "note": null,
+      "full": {
+        "country": "full",
+        "map": "data/map/unit6_full.geojson",
+        "download": "data/downloads/choco_unit6_full.geojson",
+        "area_km2": 123450,
+        "bytes": 835464,
+        "bbox": [
+          -81.3292,
+          -18.35,
+          -70.025,
+          11.1583
+        ]
+      },
+      "parts": [
+        {
+          "country": "colombia",
+          "map": "data/map/unit6_colombia.geojson",
+          "download": "data/downloads/choco_unit6_colombia.geojson",
+          "area_km2": 9041,
+          "bytes": 174365,
+          "bbox": [
+            -77.475,
+            1.4792,
+            -72.4417,
+            11.1583
+          ]
+        },
+        {
+          "country": "ecuador",
+          "map": "data/map/unit6_ecuador.geojson",
+          "download": "data/downloads/choco_unit6_ecuador.geojson",
+          "area_km2": 11428,
+          "bytes": 142889,
+          "bbox": [
+            -80.9,
+            -5.0114,
+            -78.4667,
+            0.9167
+          ]
+        },
+        {
+          "country": "panama",
+          "map": "data/map/unit6_panama.geojson",
+          "download": "data/downloads/choco_unit6_panama.geojson",
+          "area_km2": 114,
+          "bytes": 2945,
+          "bbox": [
+            -78.0417,
+            8.5583,
+            -77.475,
+            9.1
+          ]
+        },
+        {
+          "country": "peru",
+          "map": "data/map/unit6_peru.geojson",
+          "download": "data/downloads/choco_unit6_peru.geojson",
+          "area_km2": 102867,
+          "bytes": 515388,
+          "bbox": [
+            -81.3292,
+            -18.35,
+            -70.025,
+            -3.7917
+          ]
+        }
+      ]
+    }
+  ],
+  "all_units": {
+    "full": {
+      "country": "full",
+      "map": "",
+      "download": "data/downloads/choco_units_full.geojson",
+      "area_km2": 2746300,
+      "bytes": 5352706,
+      "bbox": [
+        -83.05,
+        -18.35,
+        -66.8458,
+        12.4583
+      ]
+    },
+    "parts": [
+      {
+        "country": "colombia",
+        "map": "",
+        "download": "data/downloads/choco_units_colombia.geojson",
+        "area_km2": 1134160,
+        "bytes": 2176195,
+        "bbox": [
+          -79.0083,
+          -4.375,
+          -66.8458,
+          12.4583
+        ]
+      },
+      {
+        "country": "ecuador",
+        "map": "",
+        "download": "data/downloads/choco_units_ecuador.geojson",
+        "area_km2": 245593,
+        "bytes": 718524,
+        "bbox": [
+          -81.0,
+          -5.0114,
+          -75.2273,
+          1.4417
+        ]
+      },
+      {
+        "country": "panama",
+        "map": "",
+        "download": "data/downloads/choco_units_panama.geojson",
+        "area_km2": 73859,
+        "bytes": 362116,
+        "bbox": [
+          -83.05,
+          7.2083,
+          -77.1633,
+          9.6333
+        ]
+      },
+      {
+        "country": "peru",
+        "map": "",
+        "download": "data/downloads/choco_units_peru.geojson",
+        "area_km2": 1292688,
+        "bytes": 2095994,
+        "bbox": [
+          -81.3292,
+          -18.35,
+          -68.6542,
+          -0.0291
+        ]
+      }
+    ]
+  }
+}
