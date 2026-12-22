@@ -59,11 +59,11 @@ def main(folder):
     features = []
     for i, (_, name) in enumerate(UNITS):
         pixels = classes == i                    # ranges come from the unsmoothed pixels
-        limits = lambda layer: [int(round(float(v))) for v in np.percentile(layer[pixels], [5, 95])]
+        limits = lambda layer: [int(round(float(v))) for v in (layer[pixels].min(), layer[pixels].max())]
         geom = shapely.make_valid(shapely.set_precision(geoms[i], 1e-5))
         area = float(gpd.GeoSeries([geom], crs=4326).to_crs(6933).area.iloc[0] / 1e6)
         props = {"unit": i + 1, "name": name, "area_km2": round(area, 1),
-                 "elevation_m": limits(elev), "temperature_c": limits(temp),
+                 "elevation_m": [max(0, v) for v in limits(elev)], "temperature_c": limits(temp),
                  "precipitation_mm": limits(prec), "pet_mm": limits(pet)}
         features.append({"type": "Feature", "properties": props, "geometry": mapping(geom)})
         print(props)

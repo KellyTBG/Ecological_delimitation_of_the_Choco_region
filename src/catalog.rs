@@ -26,7 +26,7 @@ pub struct Bundle {
     pub parts: Vec<LayerFile>,
 }
 
-/// 5th and 95th percentile of each variable inside a unit.
+/// Minimum and maximum of each variable inside a unit.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Ranges {
     pub elevation_m: [i32; 2],

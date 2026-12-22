@@ -138,20 +138,20 @@
       "description": "",
       "ranges": {
         "elevation_m": [
-          64,
-          440
+          0,
+          1000
         ],
         "temperature_c": [
-          25,
-          28
+          24,
+          29
         ],
         "precipitation_mm": [
-          2101,
-          3984
+          2000,
+          11314
         ],
         "pet_mm": [
-          1163,
-          1652
+          1015,
+          2090
         ]
       },
       "note": null,
@@ -160,7 +160,7 @@
         "map": "data/map/unit1_full.geojson",
         "download": "data/downloads/choco_unit1_full.geojson",
         "area_km2": 1364465,
-        "bytes": 1670424,
+        "bytes": 1670493,
         "bbox": [
           -83.05,
           -13.7083,
@@ -174,7 +174,7 @@
           "map": "data/map/unit1_colombia.geojson",
           "download": "data/downloads/choco_unit1_colombia.geojson",
           "area_km2": 771516,
-          "bytes": 989559,
+          "bytes": 989588,
           "bbox": [
             -79.0083,
             -4.375,
@@ -187,7 +187,7 @@
           "map": "data/map/unit1_ecuador.geojson",
           "download": "data/downloads/choco_unit1_ecuador.geojson",
           "area_km2": 80932,
-          "bytes": 141735,
+          "bytes": 141752,
           "bbox": [
             -79.7833,
             -3.175,
@@ -200,7 +200,7 @@
           "map": "data/map/unit1_panama.geojson",
           "download": "data/downloads/choco_unit1_panama.geojson",
           "area_km2": 43717,
-          "bytes": 256275,
+          "bytes": 256288,
           "bbox": [
             -83.05,
             7.2083,
@@ -213,7 +213,7 @@
           "map": "data/map/unit1_peru.geojson",
           "download": "data/downloads/choco_unit1_peru.geojson",
           "area_km2": 468299,
-          "bytes": 282978,
+          "bytes": 282988,
           "bbox": [
             -78.5542,
             -13.7083,
@@ -231,20 +231,20 @@
       "description": "",
       "ranges": {
         "elevation_m": [
-          10,
-          615
+          0,
+          1000
         ],
         "temperature_c": [
           24,
-          28
+          29
         ],
         "precipitation_mm": [
-          373,
-          1964
+          37,
+          1999
         ],
         "pet_mm": [
-          1191,
-          2040
+          1062,
+          2584
         ]
       },
       "note": "Includes transitional areas: about half of this unit in Panama and Peru receives 1800–2000 mm per year, close to the humid forest threshold. Holdridge-based definitions of tropical dry forest use 700–2000 mm (Espinal 1985); the driest parts fall below that range.",
@@ -253,7 +253,7 @@
         "map": "data/map/unit2_full.geojson",
         "download": "data/downloads/choco_unit2_full.geojson",
         "area_km2": 344870,
-        "bytes": 895403,
+        "bytes": 895345,
         "bbox": [
           -81.0,
           -12.9583,
@@ -267,7 +267,7 @@
           "map": "data/map/unit2_colombia.geojson",
           "download": "data/downloads/choco_unit2_colombia.geojson",
           "area_km2": 123778,
-          "bytes": 360967,
+          "bytes": 360944,
           "bbox": [
             -77.5583,
             1.4833,
@@ -280,7 +280,7 @@
           "map": "data/map/unit2_ecuador.geojson",
           "download": "data/downloads/choco_unit2_ecuador.geojson",
           "area_km2": 41940,
-          "bytes": 184419,
+          "bytes": 184407,
           "bbox": [
             -81.0,
             -4.4815,
@@ -293,7 +293,7 @@
           "map": "data/map/unit2_panama.geojson",
           "download": "data/downloads/choco_unit2_panama.geojson",
           "area_km2": 16481,
-          "bytes": 78658,
+          "bytes": 78649,
           "bbox": [
             -80.7917,
             7.2417,
@@ -306,7 +306,7 @@
           "map": "data/map/unit2_peru.geojson",
           "download": "data/downloads/choco_unit2_peru.geojson",
           "area_km2": 162670,
-          "bytes": 271482,
+          "bytes": 271468,
           "bbox": [
             -80.975,
             -12.9583,
@@ -324,20 +324,20 @@
       "description": "",
       "ranges": {
         "elevation_m": [
-          452,
-          979
+          124,
+          1000
         ],
         "temperature_c": [
-          22,
+          11,
           24
         ],
         "precipitation_mm": [
-          2100,
-          5027
+          2000,
+          7752
         ],
         "pet_mm": [
-          1052,
-          1560
+          982,
+          1885
         ]
       },
       "note": null,
@@ -417,20 +417,20 @@
       "description": "",
       "ranges": {
         "elevation_m": [
-          1044,
-          3272
+          1001,
+          5566
         ],
         "temperature_c": [
-          9,
-          23
+          -5,
+          24
         ],
         "precipitation_mm": [
-          2041,
-          3851
+          2000,
+          7752
         ],
         "pet_mm": [
-          1027,
-          1528
+          823,
+          1798
         ]
       },
       "note": null,
@@ -510,20 +510,20 @@
       "description": "",
       "ranges": {
         "elevation_m": [
-          1203,
-          4696
+          1001,
+          6662
         ],
         "temperature_c": [
-          2,
-          22
+          -8,
+          24
         ],
         "precipitation_mm": [
-          78,
-          1825
+          0,
+          1999
         ],
         "pet_mm": [
-          945,
-          1796
+          706,
+          2187
         ]
       },
       "note": null,
@@ -590,20 +590,20 @@
       "description": "",
       "ranges": {
         "elevation_m": [
-          13,
-          965
+          0,
+          1000
         ],
         "temperature_c": [
-          18,
+          16,
           24
         ],
         "precipitation_mm": [
-          2,
-          1827
+          0,
+          1999
         ],
         "pet_mm": [
-          1190,
-          1780
+          883,
+          2126
         ]
       },
       "note": null,
@@ -612,7 +612,7 @@
         "map": "data/map/unit6_full.geojson",
         "download": "data/downloads/choco_unit6_full.geojson",
         "area_km2": 123450,
-        "bytes": 950241,
+        "bytes": 950183,
         "bbox": [
           -81.3292,
           -18.35,
@@ -626,7 +626,7 @@
           "map": "data/map/unit6_colombia.geojson",
           "download": "data/downloads/choco_unit6_colombia.geojson",
           "area_km2": 9041,
-          "bytes": 205329,
+          "bytes": 205312,
           "bbox": [
             -77.475,
             1.4792,
@@ -639,7 +639,7 @@
           "map": "data/map/unit6_ecuador.geojson",
           "download": "data/downloads/choco_unit6_ecuador.geojson",
           "area_km2": 11428,
-          "bytes": 172150,
+          "bytes": 172135,
           "bbox": [
             -80.9,
             -5.0114,
@@ -652,7 +652,7 @@
           "map": "data/map/unit6_panama.geojson",
           "download": "data/downloads/choco_unit6_panama.geojson",
           "area_km2": 114,
-          "bytes": 4976,
+          "bytes": 4973,
           "bbox": [
             -78.0417,
             8.5583,
@@ -665,7 +665,7 @@
           "map": "data/map/unit6_peru.geojson",
           "download": "data/downloads/choco_unit6_peru.geojson",
           "area_km2": 102867,
-          "bytes": 567909,
+          "bytes": 567886,
           "bbox": [
             -81.3292,
             -18.35,
@@ -1538,7 +1538,7 @@
       "map": "",
       "download": "data/downloads/choco_units_full.geojson",
       "area_km2": 2746299,
-      "bytes": 7192288,
+      "bytes": 7192241,
       "bbox": [
         -83.05,
         -18.35,
@@ -1552,7 +1552,7 @@
         "map": "",
         "download": "data/downloads/choco_units_colombia.geojson",
         "area_km2": 1134160,
-        "bytes": 3288342,
+        "bytes": 3288331,
         "bbox": [
           -79.0083,
           -4.375,
@@ -1565,7 +1565,7 @@
         "map": "",
         "download": "data/downloads/choco_units_ecuador.geojson",
         "area_km2": 245592,
-        "bytes": 1004235,
+        "bytes": 1004225,
         "bbox": [
           -81.0,
           -5.0114,
@@ -1578,7 +1578,7 @@
         "map": "",
         "download": "data/downloads/choco_units_panama.geojson",
         "area_km2": 73859,
-        "bytes": 523711,
+        "bytes": 523712,
         "bbox": [
           -83.05,
           7.2083,
@@ -1591,7 +1591,7 @@
         "map": "",
         "download": "data/downloads/choco_units_peru.geojson",
         "area_km2": 1292689,
-        "bytes": 2376123,
+        "bytes": 2376096,
         "bbox": [
           -81.3292,
           -18.35,

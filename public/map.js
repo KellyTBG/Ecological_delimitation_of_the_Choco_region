@@ -39,11 +39,11 @@
     row("Layer", p.zone);
     row("Country", p.country);
     if (p.department) row("Department", p.department);
-    const number = (v) => Math.max(0, v).toLocaleString("en-US");
+    const number = (v) => v.toLocaleString("en-US").replace("-", "−");
     row("Area", `${Number(p.area_km2).toLocaleString("en-US", { maximumFractionDigits: 0 })} km²`);
     for (const [key, label, unit] of [["elevation_m", "Elevation", "m"], ["temperature_c", "Temperature", "°C"],
       ["precipitation_mm", "Precipitation", "mm/yr"], ["pet_mm", "Potential evapotranspiration", "mm/yr"]]) {
-      if (p[key]) row(label, `${number(p[key][0])}–${number(p[key][1])} ${unit}`);
+      if (p[key]) row(label, `${number(p[key][0])} to ${number(p[key][1])} ${unit}`);
     }
     if (p.department) row("Ranges above", "of the whole unit, not only this department");
     if (p.note) row("Note", p.note);

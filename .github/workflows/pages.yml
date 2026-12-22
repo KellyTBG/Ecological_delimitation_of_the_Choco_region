@@ -1,0 +1,46 @@
+name: Publish the geoviewer
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # only the original repository publishes; forks skip this job
+    if: github.repository == 'KellyTBG/Ecological_delimitation_of_the_Choco_region'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Rust and Trunk
+        run: |
+          rustup toolchain install 1.90 --profile minimal --target wasm32-unknown-unknown
+          rustup default 1.90
+          curl -sSLo /tmp/trunk.tgz https://github.com/trunk-rs/trunk/releases/download/v0.21.14/trunk-x86_64-unknown-linux-gnu.tar.gz
+          echo "f2b4680cd239693a646a2795e4633c625328d7b2a044fbe749fa3a2fe9e7036b  /tmp/trunk.tgz" | sha256sum -c -
+          tar -xzf /tmp/trunk.tgz -C "$HOME/.cargo/bin"
+      - name: Build
+        run: trunk build --release
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
