@@ -13,7 +13,7 @@ We present a new ecological delimitation of the Chocó region using Holdridge's 
 <p align="center">This repository includes a <b>geoviewer</b>: a web page where you can see the layers on a map and download them.</p>
 
 <p align="center">
-  <a href="https://kellytbg.github.io/Ecological_delimitation_of_the_Choco_region/">
+  <a href="https://legut00.github.io/Ecological_delimitation_of_the_Choco_region/">
     <img src="data/images/open_geoviewer.svg" alt="Open the geoviewer" width="700">
   </a>
 </p>
@@ -91,7 +91,7 @@ Patches under ~10 km² are merged into their neighbour, and warm areas above 100
 
 ## Install it
 
-**You only need this to run the geoviewer on your own computer.** To just use it, [open it online](https://kellytbg.github.io/Ecological_delimitation_of_the_Choco_region/).
+**You only need this to run the geoviewer on your own computer.** To just use it, [open it online](https://legut00.github.io/Ecological_delimitation_of_the_Choco_region/).
 
 You do not need to know how to program. You install one free program, Docker, and type one command. Before you start, make sure you have an internet connection and at least 5 GB of free disk space.
 
@@ -202,7 +202,7 @@ python scripts/prepare_data.py
 
 ## What the geoviewer looks like
 
-This repository includes a **geoviewer**, an interactive map that opens in your web browser, just like any web page. You do not need to know anything about maps or programming to explore it. Each *layer* is a coloured shape drawn on top of the map, like a transparent sheet that you can switch on or off. You can zoom in from the whole region down to a particular place, and choose a satellite image or a street map as the background. Click on a coloured area to read what it is, its size and, for bioclimatic units, its elevation, temperature, rainfall and evapotranspiration. You can focus on one country (Colombia, Ecuador, Panama or Peru) and, within it, see the bioclimatic units of the departments or provinces you pick. Everything you see can be downloaded as GeoJSON files, ready for mapping programs such as QGIS. It helps students, researchers, teachers and planners see where each environment is, without learning specialised mapping software or processing any data. You can [open it online](https://kellytbg.github.io/Ecological_delimitation_of_the_Choco_region/) or run it on your own computer with Docker (the steps are above); either way it needs an internet connection to draw the background map. Keep in mind its limits: the maps show climate and elevation at a regional scale, not the vegetation that stands there today, so they do not replace field work.
+This repository includes a **geoviewer**, an interactive map that opens in your web browser, just like any web page. You do not need to know anything about maps or programming to explore it. Each *layer* is a coloured shape drawn on top of the map, like a transparent sheet that you can switch on or off. You can zoom in from the whole region down to a particular place, and choose a satellite image or a street map as the background. Click on a coloured area to read what it is, its size and, for bioclimatic units, its elevation, temperature, rainfall and evapotranspiration. You can focus on one country (Colombia, Ecuador, Panama or Peru) and, within it, see the bioclimatic units of the departments or provinces you pick. Everything you see can be downloaded as GeoJSON files, ready for mapping programs such as QGIS. It helps students, researchers, teachers and planners see where each environment is, without learning specialised mapping software or processing any data. You can [open it online](https://legut00.github.io/Ecological_delimitation_of_the_Choco_region/) or run it on your own computer with Docker (the steps are above); either way it needs an internet connection to draw the background map. Keep in mind its limits: the maps show climate and elevation at a regional scale, not the vegetation that stands there today, so they do not replace field work.
 
 **Chocó ecological region** (purple) and its transition zones (blue), as you see them when you open the geoviewer. Shown here with the *Streets* background.
 

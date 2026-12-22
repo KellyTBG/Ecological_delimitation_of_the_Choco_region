@@ -16,8 +16,8 @@ concurrency:
 
 jobs:
   build:
-    # the original repository publishes, and the legut00 fork to test; other forks skip this job
-    if: github.repository_owner == 'KellyTBG' || github.repository_owner == 'legut00'
+    # the geoviewer is published from the legut00 fork; other repositories skip this job
+    if: github.repository_owner == 'legut00'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
