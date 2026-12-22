@@ -46,7 +46,6 @@
       if (p[key]) row(label, `${number(p[key][0])} to ${number(p[key][1])} ${unit}`);
     }
     if (p.department) row("Ranges above", "of the whole unit, not only this department");
-    if (p.note) row("Note", p.note);
     return box;
   };
 

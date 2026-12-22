@@ -131,7 +131,6 @@ fn App() -> impl IntoView {
                 <span>
                     <b>{layer.name.clone()}</b>
                     <small>{layer.ranges.as_ref().map(range_text).unwrap_or(layer.description.clone())}</small>
-                    {layer.note.clone().map(|note| view! { <small class="note">{note}</small> })}
                 </span>
             </label>
         }

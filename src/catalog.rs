@@ -50,9 +50,6 @@ pub struct Layer {
     pub color: String,
     pub description: String,
     pub ranges: Option<Ranges>,
-    /// Caveat shown with the layer.
-    #[serde(default)]
-    pub note: Option<String>,
     pub full: LayerFile,
     pub parts: Vec<LayerFile>,
 }
