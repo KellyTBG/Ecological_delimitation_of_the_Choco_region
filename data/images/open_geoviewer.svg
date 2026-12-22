@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" width="900" height="190" font-family="Segoe UI,Helvetica,Arial,sans-serif">
+<rect x="4" y="12" width="892" height="174" rx="87" fill="#14532d"/>
+<rect x="4" y="4" width="892" height="170" rx="85" fill="#16a34a" stroke="#000" stroke-width="3"/>
+<g transform="translate(112 89)" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round">
+<circle r="50"/><ellipse rx="22" ry="50"/><path d="M-50 0H50M-43-26H43M-43 26H43"/>
+</g>
+<text x="468" y="111" font-size="62" font-weight="800" fill="#fff" text-anchor="middle">OPEN THE MAP</text>
+<path d="M754 89H822M794 61l30 28-30 28" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

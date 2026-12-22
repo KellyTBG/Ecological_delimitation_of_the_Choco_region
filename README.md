@@ -10,13 +10,17 @@
 
 We present a new ecological delimitation of the Chocó region using Holdridge's life zone approach and an altitudinal threshold. All data were extracted from Google Earth Engine. This newly defined area includes a continuous wet unit spanning southern Panama, the Colombian Pacific, the humid system of the Magdalena River in northern Colombia, and the northern Pacific region of Ecuador. Additionally, we present a delimitation that encompasses the current standing forest and the continuous forest surrounding the wet unit.
 
-This repository includes a **geoviewer**: a web page where you can see the layers on a map and download them.
+<p align="center">This repository includes a <b>geoviewer</b>: a web page where you can see the layers on a map and download them.</p>
 
-### 🌎 [Open the geoviewer](https://kellytbg.github.io/Ecological_delimitation_of_the_Choco_region/)
+<p align="center">
+  <a href="https://kellytbg.github.io/Ecological_delimitation_of_the_Choco_region/">
+    <img src="data/images/open_geoviewer.svg" alt="Open the geoviewer" width="700">
+  </a>
+</p>
 
-Nothing to install: it opens in your web browser.
+<p align="center"><b>Nothing to install:</b> click the green button and it opens in your web browser.</p>
 
-**Contents:** [The layers](#the-layers) · [Install it](#install-it) · [Use it](#use-it) · [Problems](#if-something-does-not-work) · [For developers](#for-developers) · [What the geoviewer looks like](#what-the-geoviewer-looks-like) · [Cite](#cite)
+**Contents:** [The layers](#the-layers) · [Install it](#install-it) · [Use it](#use-it) · [Problems](#if-something-does-not-work) · [For developers](#for-developers) · [What the geoviewer looks like](#what-the-geoviewer-looks-like) · [How the selection works](#how-the-selection-works) · [Cite](#cite)
 
 ## The layers
 
@@ -207,6 +211,56 @@ This repository includes a **geoviewer**, an interactive map that opens in your 
 **Bioclimatic units**, all six switched on with *Show all*.
 
 ![Map with all the bioclimatic units](data/images/geoviewer_units.jpg)
+
+## How the selection works
+
+The panel on the left of the geoviewer is used from top to bottom: first **where**, then **what**, and finally **download**.
+
+### 1. Area: choose where
+
+<p align="center"><img src="data/images/panel_area.png" alt="Area buttons with Colombia selected" width="340"></p>
+
+Press one button: **Whole region**, **Colombia**, **Ecuador**, **Panama** or **Peru**. The map moves to that area and shows only what is inside it, and the download buttons change with it. **Whole region** brings everything back.
+
+Peru is outside the Chocó ecological region, so it only has bioclimatic units; the geoviewer switches them on for you.
+
+### 2. Departments: narrow it down
+
+<p align="center"><img src="data/images/panel_departments.png" alt="Departments list with Antioquia and Chocó ticked" width="340"></p>
+
+This list appears after you choose a country. It is called **Departments** in Colombia and Peru, and **Provinces** in Ecuador and Panama.
+
+- Tick one or more to see the bioclimatic units **only there**. If all units were hidden, they are switched on. The delimitation layers stay whole, drawn as outlines.
+- With nothing ticked, you see the whole country.
+- **Clear** unticks everything. Choosing another area also does it.
+- Click the list title to fold or open it.
+
+### 3. Bioclimatic units and associated vegetation types: choose what
+
+<p align="center"><img src="data/images/panel_units.png" alt="List of bioclimatic units with Show all and Hide all" width="340"></p>
+
+Each line is one unit, with its colour on the map and the range of each variable.
+
+- Tick a box to show that unit, and untick it to hide it.
+- **Show all** and **Hide all** switch the six units at once.
+- Click a coloured area on the map to read its details.
+
+### 4. Download (GeoJSON, WGS 84): take the data with you
+
+<p align="center"><img src="data/images/panel_download.png" alt="Download buttons for Colombia" width="340"></p>
+
+GeoJSON is a common file format for maps, and WGS 84 is the coordinate system used by GPS. Each button shows the area covered and the size of the file.
+
+| Button | What you get | When you see it |
+|---|---|---|
+| **What is on the map** | The units you have ticked, only in the departments or provinces you have ticked | When at least one department or province is ticked |
+| **Chocó ecological region** and **Transition zones** | That delimitation layer, for the area chosen | When the area has that layer |
+| **All bioclimatic units** | The six units in one file, for the area chosen | Always |
+| **One unit at a time** | A list to download a single unit | Click it to open the list |
+
+Only **What is on the map** follows your ticks. The other buttons give the complete layer for the area chosen, whatever is ticked.
+
+**Example:** to get the lowland forest of one Colombian department, press **Colombia**, tick the department, press **Hide all**, tick **Lowland tropical humid forest** and press **What is on the map**.
 
 ## Cite
 

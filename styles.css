@@ -24,7 +24,7 @@ small { color: var(--muted); font-size: .82rem; }
 .notes p { font-size: .85rem; margin-bottom: 8px; overflow-wrap: anywhere; }
 .leaflet-popup-content p { margin: 2px 0; }
 .spaced { margin: 0 0 10px; }
-.departments { max-height: 220px; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; margin: 8px 0; font-size: .85rem; }
+.departments { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; margin: 8px 0; font-size: .85rem; }
 .departments label { display: flex; gap: 6px; align-items: flex-start; cursor: pointer; }
 button.download { width: 100%; text-align: left; }
 button.download[hidden] { display: none; }
