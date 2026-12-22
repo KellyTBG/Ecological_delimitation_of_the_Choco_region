@@ -16,8 +16,8 @@ concurrency:
 
 jobs:
   build:
-    # only the original repository publishes; forks skip this job
-    if: github.repository == 'KellyTBG/Ecological_delimitation_of_the_Choco_region'
+    # the original repository publishes, and the legut00 fork to test; other forks skip this job
+    if: github.repository_owner == 'KellyTBG' || github.repository_owner == 'legut00'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
