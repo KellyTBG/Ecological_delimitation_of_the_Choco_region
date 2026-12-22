@@ -62,8 +62,11 @@ fn download_link(title: String, file: &LayerFile) -> impl IntoView {
 
 fn range_text(r: &Ranges) -> String {
     let span = |v: [i32; 2], unit: &str| {
-        let show = |n: i32| thousands(n.max(0) as u32);
-        format!("{}–{} {unit}", show(v[0]), show(v[1]))
+        let show = |n: i32| {
+            let sign = if n < 0 { "−" } else { "" };
+            format!("{sign}{}", thousands(n.unsigned_abs()))
+        };
+        format!("{} to {} {unit}", show(v[0]), show(v[1]))
     };
     format!(
         "Elevation {} · Temperature {} · Precipitation {} · PET {}",
@@ -128,7 +131,6 @@ fn App() -> impl IntoView {
                 <span>
                     <b>{layer.name.clone()}</b>
                     <small>{layer.ranges.as_ref().map(range_text).unwrap_or(layer.description.clone())}</small>
-                    {layer.note.clone().map(|note| view! { <small class="note">{note}</small> })}
                 </span>
             </label>
         }
@@ -309,7 +311,7 @@ fn App() -> impl IntoView {
                 </div>
                 <div id="unit-list" hidden=move || !units_open.get()>
                     {catalog.with_value(|c| c.group(UNITS).cloned().collect::<Vec<_>>()).into_iter().map(toggle).collect_view()}
-                    <p class="hint">"Ranges: 5th to 95th percentile across the four countries. Names are an interpretation of climate and elevation, not observed vegetation."</p>
+                    <p class="hint">"Ranges: minimum to maximum across the four countries. Names are an interpretation of climate and elevation, not observed vegetation."</p>
                 </div>
             </section>
 
@@ -333,9 +335,8 @@ fn App() -> impl IntoView {
                 <ul>
                     <li>"Mean annual temperature ≥ 24 °C"</li>
                     <li>"Mean annual precipitation ≥ 2000 mm"</li>
-                    <li>"Potential evapotranspiration ≥ 70 cm per year"</li>
+                    <li>"Potential evapotranspiration ≥ 700 mm per year"</li>
                     <li>"Elevation ≤ 1000 m"</li>
-                    <li>"Continuity with the Colombian Chocó"</li>
                 </ul>
                 <h2>"How to cite"</h2>
                 <p>{catalog.with_value(|c| c.citation.clone())}</p>

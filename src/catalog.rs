@@ -26,7 +26,7 @@ pub struct Bundle {
     pub parts: Vec<LayerFile>,
 }
 
-/// 5th and 95th percentile of each variable inside a unit.
+/// Minimum and maximum of each variable inside a unit.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Ranges {
     pub elevation_m: [i32; 2],
@@ -50,9 +50,6 @@ pub struct Layer {
     pub color: String,
     pub description: String,
     pub ranges: Option<Ranges>,
-    /// Caveat shown with the layer.
-    #[serde(default)]
-    pub note: Option<String>,
     pub full: LayerFile,
     pub parts: Vec<LayerFile>,
 }
