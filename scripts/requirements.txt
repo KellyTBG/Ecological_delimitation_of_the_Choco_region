@@ -2,3 +2,5 @@ geopandas>=1.0
 numpy>=1.26
 rasterio>=1.3
 shapely>=2.1
+geoagro-smooth==0.4.0
+scipy

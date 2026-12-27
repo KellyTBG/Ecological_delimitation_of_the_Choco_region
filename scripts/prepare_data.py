@@ -34,11 +34,8 @@ ADMIN1_NAMES = {"Distrito Capital de Bogotá": "Bogotá D.C.", "Manabi": "Manab�
                 "Colón Province": "Colón", "Ancash": "Áncash", "El Callao": "Callao",
                 "Municipalidad Metropolitana de Lima": "Lima Metropolitana"}
 EQUAL_AREA = 6933        # equal-area projection used to compute km²
-UNIT_NOTES = {2: ("Includes transitional areas: about half of this unit in Panama and Peru receives "
-                  "1800–2000 mm per year, close to the humid forest threshold. Holdridge-based definitions "
-                  "of tropical dry forest use 700–2000 mm (Espinal 1985); the driest parts fall below that range.")}
-UNIT_COLORS = ["#d7301f", "#fd8d3c", "#8fd19e", "#1b7837", "#8c6d4f", "#f3df7a"]
 SIMPLIFICATION = 0.001   # degrees (~110 m), map copies only
+TRANSITION_REACH = 0.1   # degrees: transition zones are joined to the region across up to twice this
 CITATION = ("Bocanegra-González, K.T., Cuevas-González, J.P., Dexter, K.G. and Pennington, R.T. (2024). "
             "The genus Inga in the Chocó region. Sello Editorial Universidad del Tolima. "
             "https://repository.ut.edu.co/handle/001/3862")
@@ -105,23 +102,38 @@ def write_geojson(path, features, decimals):
     path.write_text(json.dumps(collection, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
-def layer_file(layer, country, features, with_map=True):
+def layer_file(layer, country, features, drawn=None):
     download = DOWNLOADS / f"choco_{layer}_{country}.geojson"
     write_geojson(download, features, 6)
     map_copy = MAP / f"{layer}_{country}.geojson"
-    if with_map:
-        tolerance = SIMPLIFICATION if layer in ("region", "transition") else 5 * SIMPLIFICATION
-        # simplified together, so neighbouring departments keep a shared border
+    if drawn is None:
+        # region and transition share an edge but are simplified apart: barely touch them
+        tolerance = SIMPLIFICATION / 10 if layer in ("region", "transition") else 5 * SIMPLIFICATION
+        # simplified together, so neighbouring polygons keep a shared border
         geoms = shapely.coverage_simplify([g for _, g in features], tolerance)
-        simplified = [(p, polygons(shapely.make_valid(g))) for (p, _), g in zip(features, geoms)]
-        write_geojson(map_copy, simplified, 5)
+        drawn = [(p, polygons(shapely.make_valid(g))) for (p, _), g in zip(features, geoms)]
+    write_geojson(map_copy, drawn, 5)
     bbox = shapely.total_bounds([g for _, g in features])
     return {"country": country,
-            "map": str(map_copy.relative_to(ROOT / "public")) if with_map else "",
+            "map": str(map_copy.relative_to(ROOT / "public")),
             "download": str(download.relative_to(ROOT / "public")),
             "area_km2": round(sum(p["area_km2"] for p, _ in features)),
             "bytes": download.stat().st_size,
             "bbox": [round(float(x), 4) for x in bbox]}
+
+
+def reach_region(zone, region, land):
+    """Extends a transition zone over the land that separates it from the region, so they touch."""
+    light = shapely.make_valid(zone.simplify(0.002))
+    near = shapely.make_valid(region.simplify(0.002).intersection(shapely.box(*zone.buffer(0.5).bounds)))
+    both = shapely.union(light, near)
+    # closing: what is narrower than twice the reach gets filled
+    closed = both.buffer(TRANSITION_REACH, join_style="mitre").buffer(-TRANSITION_REACH, join_style="mitre")
+    gaps = [g for g in shapely.get_parts(closed.difference(both))
+            if g.distance(light) < 1e-6 and g.distance(near) < 1e-6]
+    # a small overshoot, removed again by the difference, leaves no slivers along either edge
+    fill = shapely.union_all(gaps).buffer(0.006).intersection(land)
+    return polygons(shapely.make_valid(shapely.union(zone, fill).difference(region)))
 
 
 def main():
@@ -133,13 +145,15 @@ def main():
 
     zones = gpd.read_file(SOURCE / "Chocó_region_zona_tran.geojson").to_crs(4326)
     transition = {}
+    land = shapely.union_all(list(countries.values()))     # a zone may straddle a frontier
     for geom in zones.geometry:
         g = polygons(shapely.make_valid(geom))
         # each original polygon is the zone of one country: assign it as a whole
         k = max(countries, key=lambda k: g.intersection(countries[k]).area)
         share = g.intersection(countries[k]).area / g.area
         print(f"transition zone -> {k}: {100 * share:.1f} % inside its borders")
-        transition[k] = g
+        transition[k] = reach_region(reach_region(g, whole_region, land), whole_region, land)    # twice: no leftovers
+        print(f"  extended to the region: {km2(g):,.0f} -> {km2(transition[k]):,.0f} km2")
 
     layers = [
         ("region", "Chocó ecological region", "#6a3d9a",
@@ -154,51 +168,35 @@ def main():
         features = {k: ({"zone": name, "country": COUNTRIES[k][1], "area_km2": round(km2(parts[k]), 1),
                          "citation": CITATION}, parts[k]) for k in COUNTRIES if k in parts}
         catalog["layers"].append({
-            "id": layer, "group": "delimitation", "name": name, "color": color,
-            "description": description, "ranges": None,
+            "id": layer, "name": name, "color": color, "description": description,
             "full": layer_file(layer, "full", list(features.values())),
             "parts": [layer_file(layer, k, [f]) for k, f in features.items()]})
 
-    # bioclimatic units: one layer per unit, plus one download with all of them
-    units = gpd.read_file(SOURCE / "bioclimatic_units.geojson")
-    with open(SOURCE / "bioclimatic_units.geojson", encoding="utf-8") as f:
+    # Holdridge life zones (scripts/build_life_zones_map.py), already a clean coverage split by department
+    with open(SOURCE / "life_zones.geojson", encoding="utf-8") as f:
         source = [feature["properties"] for feature in json.load(f)["features"]]
-    by_country = {k: [] for k in COUNTRIES}
-    admin1 = departments()
-    found = {k: {} for k in COUNTRIES}     # departments that hold some unit, with their bounds
-    for props, geom in zip(source, units.geometry):
-        whole = polygons(shapely.make_valid(geom))
-        split = split_by_country(whole, countries)
-        covered = sum(km2(g) for g in split.values())
-        assert abs(km2(whole) - covered) / km2(whole) < 1e-3, f"{props['name']}: area lost in the split"
-        ranges = {k: props[k] for k in ("elevation_m", "temperature_c", "precipitation_mm", "pet_mm")}
-        note = UNIT_NOTES.get(props["unit"])
-        features = {}
-        for k in (k for k in COUNTRIES if k in split):
-            pieces = split_by_country(split[k], admin1[k])
-            covered = sum(km2(g) for g in pieces.values())
-            assert abs(km2(split[k]) - covered) / km2(split[k]) < 5e-3, f"{props['name']}, {k}: area lost by department"
-            features[k] = [({"unit": props["unit"], "zone": props["name"], "country": COUNTRIES[k][1],
-                             "department": name, "area_km2": round(km2(pieces[name]), 1),
-                             "color": UNIT_COLORS[props["unit"] - 1], **ranges,
-                             **({"note": note} if note else {}), "citation": CITATION}, pieces[name])
-                           for name in sorted(pieces)]
-            by_country[k].extend(features[k])
-            for p, g in features[k]:
-                box = shapely.total_bounds(g)
-                old = found[k].get(p["department"], box)
-                found[k][p["department"]] = [*np.minimum(old[:2], box[:2]), *np.maximum(old[2:], box[2:])]
-        slug = f"unit{props['unit']}"
-        catalog["layers"].append({
-            "id": slug, "group": "units", "name": props["name"], "color": UNIT_COLORS[props["unit"] - 1],
-            "description": "", "ranges": ranges, "note": note,
-            "full": layer_file(slug, "full", [f for v in features.values() for f in v]),
-            "parts": [layer_file(slug, k, v) for k, v in features.items()]})
+    geometries = list(gpd.read_file(SOURCE / "life_zones.geojson").geometry)
+    # the map copies of the four countries are simplified at once, so frontiers stay shared
+    drawn = [polygons(shapely.make_valid(g)) for g in shapely.coverage_simplify(geometries, 2 * SIMPLIFICATION)]
+    life = {k: [] for k in COUNTRIES}
+    life_drawn = {k: [] for k in COUNTRIES}
+    found = {k: {} for k in COUNTRIES}     # departments with life zones, with their bounds
+    classes = {}
+    for props, geom, light in zip(source, geometries, drawn):
+        k = next(k for k, (_, n) in COUNTRIES.items() if n == props["country"])
+        order = props.pop("order")
+        life[k].append((props, geom))
+        life_drawn[k].append((props, light))
+        box = shapely.total_bounds(geom)
+        old = found[k].get(props["department"], box)
+        found[k][props["department"]] = [*np.minimum(old[:2], box[:2]), *np.maximum(old[2:], box[2:])]
+        classes[props["code"]] = (order, {"code": props["code"], "name": props["zone"], "color": props["color"]})
+    catalog["life_zones"] = {
+        "classes": [c | {"countries": [k for k in COUNTRIES if any(p["code"] == c["code"] for p, _ in life[k])]}
+                    for _, c in sorted(classes.values(), key=lambda v: v[0])],
+        "parts": [layer_file("life_zones", k, v, life_drawn[k]) for k, v in life.items()]}
     catalog["departments"] = {k: [{"name": n, "bbox": [round(float(x), 4) for x in box]}
                                   for n, box in sorted(v.items())] for k, v in found.items()}
-    catalog["all_units"] = {
-        "full": layer_file("units", "full", [f for v in by_country.values() for f in v], with_map=False),
-        "parts": [layer_file("units", k, v, with_map=False) for k, v in by_country.items()]}
 
     total = km2(whole_region)
     by_country = sum(km2(g) for g in region_by_country.values())
