@@ -67,50 +67,50 @@ In the attribute table of the life zone layers, the `zone` column holds the name
 
 ### Holdridge life zones
 
-Biotemperature, precipitation and potential evapotranspiration ratio are the ranges of the [Holdridge life zone system](https://en.wikipedia.org/wiki/Holdridge_life_zones). Each zone is a hexagon of its diagram, so these are guide values: near the edges, neighbouring zones overlap. Premontane and lower montane share a temperature row and are split at about 18 °C (frost line).
+Biotemperature and precipitation are the ranges of the [Holdridge life zone system](https://en.wikipedia.org/wiki/Holdridge_life_zones). Each zone is a hexagon of its diagram, so these are guide values: near the edges, neighbouring zones overlap. Premontane and lower montane share a temperature row and are split at about 18 °C (frost line).
 
-Elevation is **not** part of the system: it is the minimum and maximum found, in the elevation model (SRTM), inside the areas mapped as each zone. The extremes can come from very few pixels. Elevations below sea level are shown as 0.
+Potential evapotranspiration and elevation are **not** ranges of the system: they are the minimum and maximum found inside the areas mapped as each zone, in the Global-ET0 and SRTM rasters. The extremes can come from very few pixels. Elevations below sea level are shown as 0. For comparison, the Chocó region was delimited with a potential evapotranspiration of at least 700 mm per year.
 
-| Life zone | Biotemperature (°C) | Precipitation (mm/yr) | PET ratio | Elevation (m) |
+| Life zone | Biotemperature (°C) | Precipitation (mm/yr) | Potential evapotranspiration (mm/yr) | Elevation (m) |
 |---|---|---|---|---|
-| Tropical desert | > 24 | < 125 | 16 – 32 | 14 – 169 |
-| Tropical desert scrub | > 24 | 125 – 250 | 8 – 16 | 1 – 449 |
-| Tropical thorn woodland | > 24 | 250 – 500 | 4 – 8 | 0 – 667 |
-| Tropical very dry forest | > 24 | 500 – 1,000 | 2 – 4 | 0 – 1,827 |
-| Tropical dry forest | > 24 | 1,000 – 2,000 | 1 – 2 | 0 – 2,493 |
-| Tropical moist forest | > 24 | 2,000 – 4,000 | 0.5 – 1 | 0 – 2,463 |
-| Tropical wet forest | > 24 | 4,000 – 8,000 | 0.25 – 0.5 | 0 – 2,644 |
-| Tropical rain forest | > 24 | ≥ 8,000 | 0.125 – 0.25 | 1 – 1,846 |
-| Premontane desert | 18 – 24 | < 125 | 8 – 16 | 0 – 2,162 |
-| Premontane desert scrub | 18 – 24 | 125 – 250 | 4 – 8 | 0 – 2,305 |
-| Premontane thorn woodland | 18 – 24 | 250 – 500 | 2 – 4 | 0 – 3,708 |
-| Premontane dry forest | 18 – 24 | 500 – 1,000 | 1 – 2 | 0 – 3,507 |
-| Premontane moist forest | 18 – 24 | 1,000 – 2,000 | 0.5 – 1 | 1 – 3,837 |
-| Premontane wet forest | 18 – 24 | 2,000 – 4,000 | 0.25 – 0.5 | 0 – 4,088 |
-| Premontane rain forest | 18 – 24 | ≥ 4,000 | 0.125 – 0.25 | 0 – 3,747 |
-| Lower montane desert | 12 – 18 | < 125 | 8 – 16 | 110 – 3,976 |
-| Lower montane desert scrub | 12 – 18 | 125 – 250 | 4 – 8 | 668 – 3,760 |
-| Lower montane thorn steppe | 12 – 18 | 250 – 500 | 2 – 4 | 1,079 – 4,031 |
-| Lower montane dry forest | 12 – 18 | 500 – 1,000 | 1 – 2 | 1,173 – 4,917 |
-| Lower montane moist forest | 12 – 18 | 1,000 – 2,000 | 0.5 – 1 | 1,385 – 3,723 |
-| Lower montane wet forest | 12 – 18 | 2,000 – 4,000 | 0.25 – 0.5 | 453 – 4,204 |
-| Lower montane rain forest | 12 – 18 | ≥ 4,000 | 0.125 – 0.25 | 175 – 4,956 |
-| Montane desert | 6 – 12 | < 125 | 4 – 8 | 2,268 – 4,312 |
-| Montane desert scrub | 6 – 12 | 125 – 250 | 2 – 4 | 1,847 – 4,731 |
-| Montane thorn steppe | 6 – 12 | 250 – 500 | 1 – 2 | 2,006 – 5,375 |
-| Montane moist forest | 6 – 12 | 500 – 1,000 | 0.5 – 1 | 2,269 – 4,632 |
-| Montane wet forest | 6 – 12 | 1,000 – 2,000 | 0.25 – 0.5 | 906 – 5,400 |
-| Montane rain forest | 6 – 12 | ≥ 2,000 | 0.125 – 0.25 | 315 – 5,287 |
-| Subalpine desert | 3 – 6 | < 125 | 2 – 4 | 3,573 – 5,091 |
-| Subalpine dry scrub | 3 – 6 | 125 – 250 | 1 – 2 | 3,380 – 5,136 |
-| Subalpine moist paramo | 3 – 6 | 250 – 500 | 0.5 – 1 | 190 – 5,212 |
-| Subalpine wet paramo | 3 – 6 | 500 – 1,000 | 0.25 – 0.5 | 2,111 – 5,519 |
-| Subalpine rain paramo | 3 – 6 | ≥ 1,000 | 0.125 – 0.25 | 1,501 – 5,243 |
-| Alpine dry tundra | 1.5 – 3 | < 125 | 1 – 2 | 3,512 – 5,110 |
-| Alpine moist tundra | 1.5 – 3 | 125 – 250 | 0.5 – 1 | 3,628 – 3,856 |
-| Alpine wet tundra | 1.5 – 3 | 250 – 500 | 0.25 – 0.5 | 3,686 – 5,196 |
-| Alpine rain tundra | 1.5 – 3 | ≥ 500 | 0.125 – 0.25 | 3,736 – 5,733 |
-| Nival | < 1.5 | — | — | 3,152 – 6,662 |
+| Tropical desert | > 24 | < 125 | 1,457 – 1,708 | 14 – 169 |
+| Tropical desert scrub | > 24 | 125 – 250 | 1,239 – 1,737 | 1 – 449 |
+| Tropical thorn woodland | > 24 | 250 – 500 | 1,239 – 1,697 | 0 – 667 |
+| Tropical very dry forest | > 24 | 500 – 1,000 | 1,129 – 2,114 | 0 – 1,827 |
+| Tropical dry forest | > 24 | 1,000 – 2,000 | 1,083 – 2,209 | 0 – 2,493 |
+| Tropical moist forest | > 24 | 2,000 – 4,000 | 1,025 – 2,111 | 0 – 2,463 |
+| Tropical wet forest | > 24 | 4,000 – 8,000 | 1,005 – 1,754 | 0 – 2,644 |
+| Tropical rain forest | > 24 | ≥ 8,000 | 1,073 – 1,584 | 1 – 1,846 |
+| Premontane desert | 18 – 24 | < 125 | 883 – 2,187 | 0 – 2,162 |
+| Premontane desert scrub | 18 – 24 | 125 – 250 | 1,246 – 2,584 | 0 – 2,305 |
+| Premontane thorn woodland | 18 – 24 | 250 – 500 | 1,224 – 2,475 | 0 – 3,708 |
+| Premontane dry forest | 18 – 24 | 500 – 1,000 | 986 – 2,406 | 0 – 3,507 |
+| Premontane moist forest | 18 – 24 | 1,000 – 2,000 | 986 – 1,955 | 1 – 3,837 |
+| Premontane wet forest | 18 – 24 | 2,000 – 4,000 | 820 – 1,881 | 0 – 4,088 |
+| Premontane rain forest | 18 – 24 | ≥ 4,000 | 928 – 1,722 | 0 – 3,747 |
+| Lower montane desert | 12 – 18 | < 125 | 1,049 – 2,154 | 110 – 3,976 |
+| Lower montane desert scrub | 12 – 18 | 125 – 250 | 1,031 – 2,020 | 668 – 3,760 |
+| Lower montane thorn steppe | 12 – 18 | 250 – 500 | 1,030 – 1,912 | 1,079 – 4,031 |
+| Lower montane dry forest | 12 – 18 | 500 – 1,000 | 751 – 1,700 | 1,173 – 4,917 |
+| Lower montane moist forest | 12 – 18 | 1,000 – 2,000 | 890 – 1,538 | 1,385 – 3,723 |
+| Lower montane wet forest | 12 – 18 | 2,000 – 4,000 | 712 – 1,627 | 453 – 4,204 |
+| Lower montane rain forest | 12 – 18 | ≥ 4,000 | 890 – 1,637 | 175 – 4,956 |
+| Montane desert | 6 – 12 | < 125 | 980 – 1,939 | 2,268 – 4,312 |
+| Montane desert scrub | 6 – 12 | 125 – 250 | 878 – 1,935 | 1,847 – 4,731 |
+| Montane thorn steppe | 6 – 12 | 250 – 500 | 796 – 1,828 | 2,006 – 5,375 |
+| Montane moist forest | 6 – 12 | 500 – 1,000 | 725 – 1,375 | 2,269 – 4,632 |
+| Montane wet forest | 6 – 12 | 1,000 – 2,000 | 711 – 1,528 | 906 – 5,400 |
+| Montane rain forest | 6 – 12 | ≥ 2,000 | 783 – 1,498 | 315 – 5,287 |
+| Subalpine desert | 3 – 6 | < 125 | 927 – 1,694 | 3,573 – 5,091 |
+| Subalpine dry scrub | 3 – 6 | 125 – 250 | 832 – 1,702 | 3,380 – 5,136 |
+| Subalpine moist paramo | 3 – 6 | 250 – 500 | 744 – 1,718 | 190 – 5,212 |
+| Subalpine wet paramo | 3 – 6 | 500 – 1,000 | 706 – 1,620 | 2,111 – 5,519 |
+| Subalpine rain paramo | 3 – 6 | ≥ 1,000 | 724 – 1,490 | 1,501 – 5,243 |
+| Alpine dry tundra | 1.5 – 3 | < 125 | 1,286 – 1,687 | 3,512 – 5,110 |
+| Alpine moist tundra | 1.5 – 3 | 125 – 250 | 1,587 – 1,663 | 3,628 – 3,856 |
+| Alpine wet tundra | 1.5 – 3 | 250 – 500 | 1,252 – 1,644 | 3,686 – 5,196 |
+| Alpine rain tundra | 1.5 – 3 | ≥ 500 | 721 – 1,517 | 3,736 – 5,733 |
+| Nival | < 1.5 | — | 738 – 1,452 | 3,152 – 6,662 |
 
 ### Data sources
 
