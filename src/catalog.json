@@ -21,11 +21,9 @@
   "layers": [
     {
       "id": "region",
-      "group": "delimitation",
       "name": "Chocó ecological region",
       "color": "#6a3d9a",
       "description": "Wet forest unit delimited in the book (chapter 1).",
-      "ranges": null,
       "full": {
         "country": "full",
         "map": "data/map/region_full.geojson",
@@ -83,21 +81,19 @@
     },
     {
       "id": "transition",
-      "group": "delimitation",
       "name": "Transition zones",
       "color": "#1f78b4",
       "description": "Transitional forests of Ecuador and Panama, outside the wet unit.",
-      "ranges": null,
       "full": {
         "country": "full",
         "map": "data/map/transition_full.geojson",
         "download": "data/downloads/choco_transition_full.geojson",
-        "area_km2": 27098,
-        "bytes": 958725,
+        "area_km2": 29992,
+        "bytes": 1200247,
         "bbox": [
           -80.7944,
           -3.6678,
-          -77.1369,
+          -77.132,
           9.6361
         ]
       },
@@ -106,584 +102,467 @@
           "country": "ecuador",
           "map": "data/map/transition_ecuador.geojson",
           "download": "data/downloads/choco_transition_ecuador.geojson",
-          "area_km2": 15636,
-          "bytes": 99191,
+          "area_km2": 17810,
+          "bytes": 254580,
           "bbox": [
             -80.7944,
             -3.6678,
-            -79.1948,
-            1.0858
+            -78.7867,
+            1.5648
           ]
         },
         {
           "country": "panama",
           "map": "data/map/transition_panama.geojson",
           "download": "data/downloads/choco_transition_panama.geojson",
-          "area_km2": 11462,
-          "bytes": 859575,
+          "area_km2": 12182,
+          "bytes": 945708,
           "bbox": [
             -79.6462,
-            7.9466,
-            -77.1369,
+            7.9257,
+            -77.132,
             9.6361
-          ]
-        }
-      ]
-    },
-    {
-      "id": "unit1",
-      "group": "units",
-      "name": "Lowland tropical humid forest",
-      "color": "#d7301f",
-      "description": "",
-      "ranges": {
-        "elevation_m": [
-          0,
-          1000
-        ],
-        "temperature_c": [
-          24,
-          29
-        ],
-        "precipitation_mm": [
-          2000,
-          11314
-        ],
-        "pet_mm": [
-          1015,
-          2090
-        ]
-      },
-      "note": null,
-      "full": {
-        "country": "full",
-        "map": "data/map/unit1_full.geojson",
-        "download": "data/downloads/choco_unit1_full.geojson",
-        "area_km2": 1364465,
-        "bytes": 1670493,
-        "bbox": [
-          -83.05,
-          -13.7083,
-          -66.8458,
-          11.2667
-        ]
-      },
-      "parts": [
-        {
-          "country": "colombia",
-          "map": "data/map/unit1_colombia.geojson",
-          "download": "data/downloads/choco_unit1_colombia.geojson",
-          "area_km2": 771516,
-          "bytes": 989588,
-          "bbox": [
-            -79.0083,
-            -4.375,
-            -66.8458,
-            11.2667
-          ]
-        },
-        {
-          "country": "ecuador",
-          "map": "data/map/unit1_ecuador.geojson",
-          "download": "data/downloads/choco_unit1_ecuador.geojson",
-          "area_km2": 80932,
-          "bytes": 141752,
-          "bbox": [
-            -79.7833,
-            -3.175,
-            -75.2273,
-            1.4417
-          ]
-        },
-        {
-          "country": "panama",
-          "map": "data/map/unit1_panama.geojson",
-          "download": "data/downloads/choco_unit1_panama.geojson",
-          "area_km2": 43717,
-          "bytes": 256288,
-          "bbox": [
-            -83.05,
-            7.2083,
-            -77.1633,
-            9.6333
-          ]
-        },
-        {
-          "country": "peru",
-          "map": "data/map/unit1_peru.geojson",
-          "download": "data/downloads/choco_unit1_peru.geojson",
-          "area_km2": 468299,
-          "bytes": 282988,
-          "bbox": [
-            -78.5542,
-            -13.7083,
-            -68.6833,
-            -0.0291
-          ]
-        }
-      ]
-    },
-    {
-      "id": "unit2",
-      "group": "units",
-      "name": "Tropical dry forest and savannas",
-      "color": "#fd8d3c",
-      "description": "",
-      "ranges": {
-        "elevation_m": [
-          0,
-          1000
-        ],
-        "temperature_c": [
-          24,
-          29
-        ],
-        "precipitation_mm": [
-          37,
-          1999
-        ],
-        "pet_mm": [
-          1062,
-          2584
-        ]
-      },
-      "note": "Includes transitional areas: about half of this unit in Panama and Peru receives 1800–2000 mm per year, close to the humid forest threshold. Holdridge-based definitions of tropical dry forest use 700–2000 mm (Espinal 1985); the driest parts fall below that range.",
-      "full": {
-        "country": "full",
-        "map": "data/map/unit2_full.geojson",
-        "download": "data/downloads/choco_unit2_full.geojson",
-        "area_km2": 344870,
-        "bytes": 895345,
-        "bbox": [
-          -81.0,
-          -12.9583,
-          -68.6542,
-          12.4583
-        ]
-      },
-      "parts": [
-        {
-          "country": "colombia",
-          "map": "data/map/unit2_colombia.geojson",
-          "download": "data/downloads/choco_unit2_colombia.geojson",
-          "area_km2": 123778,
-          "bytes": 360944,
-          "bbox": [
-            -77.5583,
-            1.4833,
-            -69.8667,
-            12.4583
-          ]
-        },
-        {
-          "country": "ecuador",
-          "map": "data/map/unit2_ecuador.geojson",
-          "download": "data/downloads/choco_unit2_ecuador.geojson",
-          "area_km2": 41940,
-          "bytes": 184407,
-          "bbox": [
-            -81.0,
-            -4.4815,
-            -79.175,
-            1.0792
-          ]
-        },
-        {
-          "country": "panama",
-          "map": "data/map/unit2_panama.geojson",
-          "download": "data/downloads/choco_unit2_panama.geojson",
-          "area_km2": 16481,
-          "bytes": 78649,
-          "bbox": [
-            -80.7917,
-            7.2417,
-            -77.45,
-            9.225
-          ]
-        },
-        {
-          "country": "peru",
-          "map": "data/map/unit2_peru.geojson",
-          "download": "data/downloads/choco_unit2_peru.geojson",
-          "area_km2": 162670,
-          "bytes": 271468,
-          "bbox": [
-            -80.975,
-            -12.9583,
-            -68.6542,
-            -3.4083
-          ]
-        }
-      ]
-    },
-    {
-      "id": "unit3",
-      "group": "units",
-      "name": "Foothill humid forest",
-      "color": "#8fd19e",
-      "description": "",
-      "ranges": {
-        "elevation_m": [
-          124,
-          1000
-        ],
-        "temperature_c": [
-          11,
-          24
-        ],
-        "precipitation_mm": [
-          2000,
-          7752
-        ],
-        "pet_mm": [
-          982,
-          1885
-        ]
-      },
-      "note": null,
-      "full": {
-        "country": "full",
-        "map": "data/map/unit3_full.geojson",
-        "download": "data/downloads/choco_unit3_full.geojson",
-        "area_km2": 70314,
-        "bytes": 1119636,
-        "bbox": [
-          -82.9375,
-          -14.1083,
-          -68.9083,
-          11.25
-        ]
-      },
-      "parts": [
-        {
-          "country": "colombia",
-          "map": "data/map/unit3_colombia.geojson",
-          "download": "data/downloads/choco_unit3_colombia.geojson",
-          "area_km2": 20860,
-          "bytes": 466397,
-          "bbox": [
-            -78.45,
-            0.3342,
-            -71.825,
-            11.25
-          ]
-        },
-        {
-          "country": "ecuador",
-          "map": "data/map/unit3_ecuador.geojson",
-          "download": "data/downloads/choco_unit3_ecuador.geojson",
-          "area_km2": 20747,
-          "bytes": 179232,
-          "bbox": [
-            -79.8167,
-            -4.4625,
-            -77.1917,
-            1.1225
-          ]
-        },
-        {
-          "country": "panama",
-          "map": "data/map/unit3_panama.geojson",
-          "download": "data/downloads/choco_unit3_panama.geojson",
-          "area_km2": 8377,
-          "bytes": 129745,
-          "bbox": [
-            -82.9375,
-            7.2417,
-            -77.183,
-            9.575
-          ]
-        },
-        {
-          "country": "peru",
-          "map": "data/map/unit3_peru.geojson",
-          "download": "data/downloads/choco_unit3_peru.geojson",
-          "area_km2": 20331,
-          "bytes": 344385,
-          "bbox": [
-            -78.6824,
-            -14.1083,
-            -68.9083,
-            -3.075
-          ]
-        }
-      ]
-    },
-    {
-      "id": "unit4",
-      "group": "units",
-      "name": "Montane humid forest and cloud forest",
-      "color": "#1b7837",
-      "description": "",
-      "ranges": {
-        "elevation_m": [
-          1001,
-          5566
-        ],
-        "temperature_c": [
-          -5,
-          24
-        ],
-        "precipitation_mm": [
-          2000,
-          7752
-        ],
-        "pet_mm": [
-          823,
-          1798
-        ]
-      },
-      "note": null,
-      "full": {
-        "country": "full",
-        "map": "data/map/unit4_full.geojson",
-        "download": "data/downloads/choco_unit4_full.geojson",
-        "area_km2": 149592,
-        "bytes": 1173810,
-        "bbox": [
-          -82.9375,
-          -14.35,
-          -68.8333,
-          11.225
-        ]
-      },
-      "parts": [
-        {
-          "country": "colombia",
-          "map": "data/map/unit4_colombia.geojson",
-          "download": "data/downloads/choco_unit4_colombia.geojson",
-          "area_km2": 97659,
-          "bytes": 692688,
-          "bbox": [
-            -78.3292,
-            0.3706,
-            -71.8458,
-            11.225
-          ]
-        },
-        {
-          "country": "ecuador",
-          "map": "data/map/unit4_ecuador.geojson",
-          "download": "data/downloads/choco_unit4_ecuador.geojson",
-          "area_km2": 22106,
-          "bytes": 152883,
-          "bbox": [
-            -79.2458,
-            -4.5667,
-            -77.3417,
-            1.0418
-          ]
-        },
-        {
-          "country": "panama",
-          "map": "data/map/unit4_panama.geojson",
-          "download": "data/downloads/choco_unit4_panama.geojson",
-          "area_km2": 5170,
-          "bytes": 54221,
-          "bbox": [
-            -82.9375,
-            7.275,
-            -77.2125,
-            9.4583
-          ]
-        },
-        {
-          "country": "peru",
-          "map": "data/map/unit4_peru.geojson",
-          "download": "data/downloads/choco_unit4_peru.geojson",
-          "area_km2": 24657,
-          "bytes": 274141,
-          "bbox": [
-            -78.6814,
-            -14.35,
-            -68.8333,
-            -3.0875
-          ]
-        }
-      ]
-    },
-    {
-      "id": "unit5",
-      "group": "units",
-      "name": "Andean forest and high-mountain vegetation",
-      "color": "#8c6d4f",
-      "description": "",
-      "ranges": {
-        "elevation_m": [
-          1001,
-          6662
-        ],
-        "temperature_c": [
-          -8,
-          24
-        ],
-        "precipitation_mm": [
-          0,
-          1999
-        ],
-        "pet_mm": [
-          706,
-          2187
-        ]
-      },
-      "note": null,
-      "full": {
-        "country": "full",
-        "map": "data/map/unit5_full.geojson",
-        "download": "data/downloads/choco_unit5_full.geojson",
-        "area_km2": 693608,
-        "bytes": 1382979,
-        "bbox": [
-          -80.7958,
-          -18.2792,
-          -68.7958,
-          11.1417
-        ]
-      },
-      "parts": [
-        {
-          "country": "colombia",
-          "map": "data/map/unit5_colombia.geojson",
-          "download": "data/downloads/choco_unit5_colombia.geojson",
-          "area_km2": 111306,
-          "bytes": 573607,
-          "bbox": [
-            -78.2083,
-            0.374,
-            -71.9417,
-            11.1417
-          ]
-        },
-        {
-          "country": "ecuador",
-          "map": "data/map/unit5_ecuador.geojson",
-          "download": "data/downloads/choco_unit5_ecuador.geojson",
-          "area_km2": 68438,
-          "bytes": 174021,
-          "bbox": [
-            -80.1583,
-            -4.9929,
-            -77.3583,
-            0.9917
-          ]
-        },
-        {
-          "country": "peru",
-          "map": "data/map/unit5_peru.geojson",
-          "download": "data/downloads/choco_unit5_peru.geojson",
-          "area_km2": 513864,
-          "bytes": 635433,
-          "bbox": [
-            -80.7958,
-            -18.2792,
-            -68.7958,
-            -3.85
-          ]
-        }
-      ]
-    },
-    {
-      "id": "unit6",
-      "group": "units",
-      "name": "Desert vegetation and coastal arid scrub",
-      "color": "#f3df7a",
-      "description": "",
-      "ranges": {
-        "elevation_m": [
-          0,
-          1000
-        ],
-        "temperature_c": [
-          16,
-          24
-        ],
-        "precipitation_mm": [
-          0,
-          1999
-        ],
-        "pet_mm": [
-          883,
-          2126
-        ]
-      },
-      "note": null,
-      "full": {
-        "country": "full",
-        "map": "data/map/unit6_full.geojson",
-        "download": "data/downloads/choco_unit6_full.geojson",
-        "area_km2": 123450,
-        "bytes": 950183,
-        "bbox": [
-          -81.3292,
-          -18.35,
-          -70.025,
-          11.1583
-        ]
-      },
-      "parts": [
-        {
-          "country": "colombia",
-          "map": "data/map/unit6_colombia.geojson",
-          "download": "data/downloads/choco_unit6_colombia.geojson",
-          "area_km2": 9041,
-          "bytes": 205312,
-          "bbox": [
-            -77.475,
-            1.4792,
-            -72.4417,
-            11.1583
-          ]
-        },
-        {
-          "country": "ecuador",
-          "map": "data/map/unit6_ecuador.geojson",
-          "download": "data/downloads/choco_unit6_ecuador.geojson",
-          "area_km2": 11428,
-          "bytes": 172135,
-          "bbox": [
-            -80.9,
-            -5.0114,
-            -78.4667,
-            0.9167
-          ]
-        },
-        {
-          "country": "panama",
-          "map": "data/map/unit6_panama.geojson",
-          "download": "data/downloads/choco_unit6_panama.geojson",
-          "area_km2": 114,
-          "bytes": 4973,
-          "bbox": [
-            -78.0417,
-            8.5583,
-            -77.475,
-            9.1
-          ]
-        },
-        {
-          "country": "peru",
-          "map": "data/map/unit6_peru.geojson",
-          "download": "data/downloads/choco_unit6_peru.geojson",
-          "area_km2": 102867,
-          "bytes": 567886,
-          "bbox": [
-            -81.3292,
-            -18.35,
-            -70.025,
-            -3.7917
           ]
         }
       ]
     }
   ],
+  "life_zones": {
+    "classes": [
+      {
+        "code": "d-T",
+        "name": "Tropical desert",
+        "color": "#937d25",
+        "countries": [
+          "peru"
+        ]
+      },
+      {
+        "code": "md-T",
+        "name": "Tropical desert scrub",
+        "color": "#936725",
+        "countries": [
+          "ecuador",
+          "peru"
+        ]
+      },
+      {
+        "code": "me-T",
+        "name": "Tropical thorn woodland",
+        "color": "#934d25",
+        "countries": [
+          "ecuador",
+          "peru"
+        ]
+      },
+      {
+        "code": "bms-T",
+        "name": "Tropical very dry forest",
+        "color": "#933b25",
+        "countries": [
+          "colombia",
+          "ecuador",
+          "peru"
+        ]
+      },
+      {
+        "code": "bs-T",
+        "name": "Tropical dry forest",
+        "color": "#889325",
+        "countries": [
+          "colombia",
+          "ecuador",
+          "panama",
+          "peru"
+        ]
+      },
+      {
+        "code": "bh-T",
+        "name": "Tropical moist forest",
+        "color": "#499325",
+        "countries": [
+          "colombia",
+          "ecuador",
+          "panama",
+          "peru"
+        ]
+      },
+      {
+        "code": "bmh-T",
+        "name": "Tropical wet forest",
+        "color": "#259354",
+        "countries": [
+          "colombia",
+          "ecuador",
+          "panama",
+          "peru"
+        ]
+      },
+      {
+        "code": "bp-T",
+        "name": "Tropical rain forest",
+        "color": "#25938f",
+        "countries": [
+          "colombia"
+        ]
+      },
+      {
+        "code": "d-PM",
+        "name": "Premontane desert",
+        "color": "#c4a631",
+        "countries": [
+          "ecuador",
+          "peru"
+        ]
+      },
+      {
+        "code": "md-PM",
+        "name": "Premontane desert scrub",
+        "color": "#c48931",
+        "countries": [
+          "colombia",
+          "ecuador",
+          "peru"
+        ]
+      },
+      {
+        "code": "me-PM",
+        "name": "Premontane thorn woodland",
+        "color": "#c46731",
+        "countries": [
+          "colombia",
+          "ecuador",
+          "peru"
+        ]
+      },
+      {
+        "code": "bs-PM",
+        "name": "Premontane dry forest",
+        "color": "#b5c431",
+        "countries": [
+          "colombia",
+          "ecuador",
+          "panama",
+          "peru"
+        ]
+      },
+      {
+        "code": "bh-PM",
+        "name": "Premontane moist forest",
+        "color": "#62c431",
+        "countries": [
+          "colombia",
+          "ecuador",
+          "panama",
+          "peru"
+        ]
+      },
+      {
+        "code": "bmh-PM",
+        "name": "Premontane wet forest",
+        "color": "#31c471",
+        "countries": [
+          "colombia",
+          "ecuador",
+          "panama",
+          "peru"
+        ]
+      },
+      {
+        "code": "bp-PM",
+        "name": "Premontane rain forest",
+        "color": "#31c4bf",
+        "countries": [
+          "colombia",
+          "ecuador",
+          "panama",
+          "peru"
+        ]
+      },
+      {
+        "code": "d-MB",
+        "name": "Lower montane desert",
+        "color": "#d6be5c",
+        "countries": [
+          "peru"
+        ]
+      },
+      {
+        "code": "md-MB",
+        "name": "Lower montane desert scrub",
+        "color": "#d6a55c",
+        "countries": [
+          "peru"
+        ]
+      },
+      {
+        "code": "e-MB",
+        "name": "Lower montane thorn steppe",
+        "color": "#d6ce5c",
+        "countries": [
+          "ecuador",
+          "peru"
+        ]
+      },
+      {
+        "code": "bs-MB",
+        "name": "Lower montane dry forest",
+        "color": "#cad65c",
+        "countries": [
+          "colombia",
+          "ecuador",
+          "peru"
+        ]
+      },
+      {
+        "code": "bh-MB",
+        "name": "Lower montane moist forest",
+        "color": "#85d65c",
+        "countries": [
+          "colombia",
+          "ecuador",
+          "panama",
+          "peru"
+        ]
+      },
+      {
+        "code": "bmh-MB",
+        "name": "Lower montane wet forest",
+        "color": "#5cd691",
+        "countries": [
+          "colombia",
+          "ecuador",
+          "panama",
+          "peru"
+        ]
+      },
+      {
+        "code": "bp-MB",
+        "name": "Lower montane rain forest",
+        "color": "#5cd6d2",
+        "countries": [
+          "colombia",
+          "ecuador",
+          "panama",
+          "peru"
+        ]
+      },
+      {
+        "code": "d-M",
+        "name": "Montane desert",
+        "color": "#e2d18d",
+        "countries": [
+          "peru"
+        ]
+      },
+      {
+        "code": "md-M",
+        "name": "Montane desert scrub",
+        "color": "#e2c08d",
+        "countries": [
+          "peru"
+        ]
+      },
+      {
+        "code": "e-M",
+        "name": "Montane thorn steppe",
+        "color": "#e2dd8d",
+        "countries": [
+          "peru"
+        ]
+      },
+      {
+        "code": "bh-M",
+        "name": "Montane moist forest",
+        "color": "#a9e28d",
+        "countries": [
+          "colombia",
+          "ecuador",
+          "peru"
+        ]
+      },
+      {
+        "code": "bmh-M",
+        "name": "Montane wet forest",
+        "color": "#8de2b2",
+        "countries": [
+          "colombia",
+          "ecuador",
+          "panama",
+          "peru"
+        ]
+      },
+      {
+        "code": "bp-M",
+        "name": "Montane rain forest",
+        "color": "#8de2e0",
+        "countries": [
+          "colombia",
+          "ecuador",
+          "panama",
+          "peru"
+        ]
+      },
+      {
+        "code": "d-SA",
+        "name": "Subalpine desert",
+        "color": "#d8c164",
+        "countries": [
+          "peru"
+        ]
+      },
+      {
+        "code": "ms-SA",
+        "name": "Subalpine dry scrub",
+        "color": "#d8b564",
+        "countries": [
+          "peru"
+        ]
+      },
+      {
+        "code": "p-SA",
+        "name": "Subalpine moist paramo",
+        "color": "#d8649a",
+        "countries": [
+          "colombia",
+          "peru"
+        ]
+      },
+      {
+        "code": "pmh-SA",
+        "name": "Subalpine wet paramo",
+        "color": "#d864b5",
+        "countries": [
+          "ecuador",
+          "peru"
+        ]
+      },
+      {
+        "code": "pp-SA",
+        "name": "Subalpine rain paramo",
+        "color": "#d864d4",
+        "countries": [
+          "colombia",
+          "ecuador",
+          "peru"
+        ]
+      },
+      {
+        "code": "ts-A",
+        "name": "Alpine dry tundra",
+        "color": "#e7a99d",
+        "countries": [
+          "peru"
+        ]
+      },
+      {
+        "code": "th-A",
+        "name": "Alpine moist tundra",
+        "color": "#e7a09d",
+        "countries": [
+          "peru"
+        ]
+      },
+      {
+        "code": "tmh-A",
+        "name": "Alpine wet tundra",
+        "color": "#e79da4",
+        "countries": [
+          "peru"
+        ]
+      },
+      {
+        "code": "tp-A",
+        "name": "Alpine rain tundra",
+        "color": "#e79dae",
+        "countries": [
+          "ecuador",
+          "peru"
+        ]
+      },
+      {
+        "code": "N",
+        "name": "Nival",
+        "color": "#f4f4f8",
+        "countries": [
+          "colombia",
+          "ecuador",
+          "peru"
+        ]
+      },
+      {
+        "code": "W",
+        "name": "Water",
+        "color": "#a6cee3",
+        "countries": [
+          "panama",
+          "peru"
+        ]
+      }
+    ],
+    "parts": [
+      {
+        "country": "colombia",
+        "map": "data/map/life_zones_colombia.geojson",
+        "download": "data/downloads/choco_life_zones_colombia.geojson",
+        "area_km2": 1136614,
+        "bytes": 4562250,
+        "bbox": [
+          -81.7356,
+          -4.2258,
+          -66.8571,
+          13.3938
+        ]
+      },
+      {
+        "country": "ecuador",
+        "map": "data/map/life_zones_ecuador.geojson",
+        "download": "data/downloads/choco_life_zones_ecuador.geojson",
+        "area_km2": 248161,
+        "bytes": 3681221,
+        "bbox": [
+          -81.0837,
+          -5.0117,
+          -75.1886,
+          1.4596
+        ]
+      },
+      {
+        "country": "panama",
+        "map": "data/map/life_zones_panama.geojson",
+        "download": "data/downloads/choco_life_zones_panama.geojson",
+        "area_km2": 74798,
+        "bytes": 815870,
+        "bbox": [
+          -83.0513,
+          7.2036,
+          -77.1586,
+          9.6327
+        ]
+      },
+      {
+        "country": "peru",
+        "map": "data/map/life_zones_peru.geojson",
+        "download": "data/downloads/choco_life_zones_peru.geojson",
+        "area_km2": 1293589,
+        "bytes": 8792574,
+        "bbox": [
+          -81.3277,
+          -18.3594,
+          -68.6428,
+          -0.0347
+        ]
+      }
+    ]
+  },
   "departments": {
     "colombia": [
       {
         "name": "Amazonas",
         "bbox": [
           -74.3876,
-          -4.375,
-          -69.3958,
+          -4.2258,
+          -69.3968,
           0.0971
         ]
       },
@@ -693,25 +572,25 @@
           -77.1278,
           5.4186,
           -73.8813,
-          8.8917
+          8.874
         ]
       },
       {
         "name": "Arauca",
         "bbox": [
-          -72.3666,
+          -72.3664,
           6.0363,
-          -69.4294,
-          7.1042
+          -69.4288,
+          7.1027
         ]
       },
       {
         "name": "Atlántico",
         "bbox": [
-          -75.2493,
+          -75.2495,
           10.2537,
           -74.7183,
-          11.0833
+          11.1054
         ]
       },
       {
@@ -726,10 +605,10 @@
       {
         "name": "Bolívar",
         "bbox": [
-          -75.7,
+          -75.7032,
           6.9992,
           -73.7458,
-          10.8
+          10.8015
         ]
       },
       {
@@ -737,7 +616,7 @@
         "bbox": [
           -74.665,
           4.6553,
-          -71.9507,
+          -71.9496,
           7.0555
         ]
       },
@@ -771,7 +650,7 @@
       {
         "name": "Cauca",
         "bbox": [
-          -77.9259,
+          -77.9283,
           0.9585,
           -75.7478,
           3.3289
@@ -782,17 +661,17 @@
         "bbox": [
           -74.1392,
           7.6744,
-          -72.8875,
+          -72.8858,
           10.8677
         ]
       },
       {
         "name": "Chocó",
         "bbox": [
-          -77.8953,
+          -77.8836,
           3.9649,
           -76.0021,
-          8.675
+          8.6755
         ]
       },
       {
@@ -810,16 +689,16 @@
           -76.5145,
           7.3471,
           -74.7809,
-          9.4333
+          9.4477
         ]
       },
       {
         "name": "Guainía",
         "bbox": [
           -70.9425,
-          1.1667,
-          -66.8458,
-          4.0416
+          1.1655,
+          -66.8571,
+          4.0419
         ]
       },
       {
@@ -845,8 +724,8 @@
         "bbox": [
           -73.6649,
           10.3968,
-          -71.1167,
-          12.4583
+          -71.1131,
+          12.4594
         ]
       },
       {
@@ -855,7 +734,7 @@
           -74.9466,
           8.9365,
           -73.5418,
-          11.35
+          11.3489
         ]
       },
       {
@@ -870,10 +749,10 @@
       {
         "name": "Nariño",
         "bbox": [
-          -79.0083,
-          0.3342,
+          -79.0102,
+          0.3624,
           -76.8339,
-          2.6292
+          2.6839
         ]
       },
       {
@@ -881,15 +760,15 @@
         "bbox": [
           -73.633,
           6.8722,
-          -72.0489,
-          9.2875
+          -72.0476,
+          9.2913
         ]
       },
       {
         "name": "Putumayo",
         "bbox": [
-          -77.275,
-          -0.7818,
+          -77.1868,
+          -0.5606,
           -73.8413,
           1.4673
         ]
@@ -910,6 +789,15 @@
           4.6632,
           -75.3755,
           5.5676
+        ]
+      },
+      {
+        "name": "San Andrés, Providencia y Santa Catalina",
+        "bbox": [
+          -81.7356,
+          12.4804,
+          -81.3497,
+          13.3938
         ]
       },
       {
@@ -942,7 +830,7 @@
       {
         "name": "Valle del Cauca",
         "bbox": [
-          -77.5333,
+          -77.5498,
           3.0912,
           -75.7072,
           5.0472
@@ -953,8 +841,8 @@
         "bbox": [
           -72.0332,
           -1.2279,
-          -69.1167,
-          2.0801
+          -69.1188,
+          2.08
         ]
       },
       {
@@ -962,8 +850,8 @@
         "bbox": [
           -71.0779,
           2.7372,
-          -67.4042,
-          6.325
+          -67.4237,
+          6.3224
         ]
       }
     ],
@@ -973,7 +861,7 @@
         "bbox": [
           -79.7604,
           -3.6254,
-          -78.4237,
+          -78.4235,
           -2.5638
         ]
       },
@@ -991,8 +879,8 @@
         "bbox": [
           -78.5445,
           0.3629,
-          -77.5331,
-          1.1957
+          -77.5593,
+          1.1982
         ]
       },
       {
@@ -1025,26 +913,26 @@
       {
         "name": "El Oro",
         "bbox": [
-          -80.307,
-          -3.9083,
+          -80.3032,
+          -3.8948,
           -79.3603,
-          -3.0487
+          -3.0482
         ]
       },
       {
         "name": "Esmeraldas",
         "bbox": [
-          -80.1,
+          -80.1051,
           0.0754,
           -78.4289,
-          1.4417
+          1.4596
         ]
       },
       {
         "name": "Guayas",
         "bbox": [
-          -80.5603,
-          -3.0709,
+          -80.5613,
+          -3.1956,
           -79.1182,
           -0.8342
         ]
@@ -1061,8 +949,8 @@
       {
         "name": "Loja",
         "bbox": [
-          -80.5141,
-          -4.9673,
+          -80.4756,
+          -4.757,
           -79.0977,
           -3.3358
         ]
@@ -1079,10 +967,10 @@
       {
         "name": "Manabí",
         "bbox": [
-          -80.9083,
+          -81.0837,
           -1.954,
           -79.4006,
-          0.4
+          0.4054
         ]
       },
       {
@@ -1090,7 +978,7 @@
         "bbox": [
           -78.9453,
           -3.5865,
-          -76.7223,
+          -76.6962,
           -1.4454
         ]
       },
@@ -1107,8 +995,8 @@
         "name": "Orellana",
         "bbox": [
           -77.6201,
-          -1.5488,
-          -75.2273,
+          -1.5652,
+          -75.1886,
           -0.0363
         ]
       },
@@ -1116,8 +1004,8 @@
         "name": "Pastaza",
         "bbox": [
           -78.1751,
-          -2.5868,
-          -75.5826,
+          -2.6109,
+          -75.5719,
           -0.9971
         ]
       },
@@ -1133,8 +1021,8 @@
       {
         "name": "Santa Elena",
         "bbox": [
-          -81.0,
-          -2.5075,
+          -81.0083,
+          -2.5081,
           -80.2269,
           -1.6656
         ]
@@ -1152,9 +1040,9 @@
         "name": "Sucumbíos",
         "bbox": [
           -77.972,
-          -0.6461,
-          -75.2556,
-          0.6612
+          -0.6466,
+          -75.2149,
+          0.6622
         ]
       },
       {
@@ -1170,8 +1058,8 @@
         "name": "Zamora Chinchipe",
         "bbox": [
           -79.4351,
-          -5.0114,
-          -78.3748,
+          -5.0117,
+          -78.3703,
           -3.3436
         ]
       }
@@ -1180,17 +1068,17 @@
       {
         "name": "Bocas del Toro",
         "bbox": [
-          -82.9375,
+          -82.9361,
           8.816,
-          -81.9926,
-          9.6167
+          -81.5401,
+          9.6218
         ]
       },
       {
         "name": "Chiriquí",
         "bbox": [
-          -83.05,
-          7.9987,
+          -83.0513,
+          7.4654,
           -81.5301,
           8.9223
         ]
@@ -1199,18 +1087,18 @@
         "name": "Coclé",
         "bbox": [
           -80.8529,
-          8.1,
-          -80.0445,
+          8.0994,
+          -80.0433,
           9.025
         ]
       },
       {
         "name": "Colón",
         "bbox": [
-          -80.8829,
+          -80.8837,
           8.6266,
           -79.0802,
-          9.6333
+          9.6327
         ]
       },
       {
@@ -1218,7 +1106,7 @@
         "bbox": [
           -78.3361,
           7.67,
-          -77.2508,
+          -77.2394,
           8.7559
         ]
       },
@@ -1226,9 +1114,9 @@
         "name": "Comarca Guna Yala",
         "bbox": [
           -79.2748,
-          8.5517,
-          -77.374,
-          9.5625
+          8.5495,
+          -77.3649,
+          9.5657
         ]
       },
       {
@@ -1237,15 +1125,15 @@
           -82.423,
           8.2577,
           -81.1582,
-          9.1833
+          9.186
         ]
       },
       {
         "name": "Darién",
         "bbox": [
           -78.5006,
-          7.2369,
-          -77.1633,
+          7.223,
+          -77.1586,
           9.0822
         ]
       },
@@ -1254,7 +1142,7 @@
         "bbox": [
           -80.9551,
           7.5312,
-          -80.3788,
+          -80.3824,
           8.1548
         ]
       },
@@ -1262,16 +1150,16 @@
         "name": "Los Santos",
         "bbox": [
           -80.7069,
-          7.2333,
-          -79.9917,
-          8.0042
+          7.2286,
+          -79.9926,
+          8.0044
         ]
       },
       {
         "name": "Panamá",
         "bbox": [
           -79.6981,
-          8.2083,
+          8.2079,
           -78.0574,
           9.4806
         ]
@@ -1280,18 +1168,18 @@
         "name": "Panamá Oeste",
         "bbox": [
           -80.1793,
-          8.4083,
-          -79.5625,
+          8.4068,
+          -79.5524,
           9.186
         ]
       },
       {
         "name": "Veraguas",
         "bbox": [
-          -81.8833,
-          7.2083,
+          -81.8912,
+          7.2036,
           -80.6337,
-          8.8833
+          8.8873
         ]
       }
     ],
@@ -1301,8 +1189,8 @@
         "bbox": [
           -78.7149,
           -6.9745,
-          -75.3787,
-          -0.9151
+          -77.1332,
+          -2.9858
         ]
       },
       {
@@ -1317,8 +1205,8 @@
       {
         "name": "Arequipa",
         "bbox": [
-          -75.0898,
-          -17.2965,
+          -75.1029,
+          -17.2974,
           -70.7944,
           -14.6555
         ]
@@ -1338,14 +1226,14 @@
           -79.4619,
           -7.7336,
           -77.7596,
-          -4.5167
+          -4.6113
         ]
       },
       {
         "name": "Callao",
         "bbox": [
-          -77.1917,
-          -12.0786,
+          -77.2668,
+          -12.1469,
           -77.0831,
           -11.8168
         ]
@@ -1380,8 +1268,8 @@
       {
         "name": "Ica",
         "bbox": [
-          -76.3917,
-          -15.425,
+          -76.4677,
+          -15.4333,
           -74.6645,
           -13.0062
         ]
@@ -1398,8 +1286,8 @@
       {
         "name": "La Libertad",
         "bbox": [
-          -79.6875,
-          -8.9557,
+          -79.6989,
+          -8.9561,
           -76.9108,
           -6.9348
         ]
@@ -1408,7 +1296,7 @@
         "name": "Lambayeque",
         "bbox": [
           -80.6391,
-          -7.1255,
+          -7.1329,
           -79.1368,
           -5.4855
         ]
@@ -1416,8 +1304,8 @@
       {
         "name": "Lima",
         "bbox": [
-          -77.8949,
-          -13.3326,
+          -77.9002,
+          -13.3335,
           -75.5217,
           -10.2861
         ]
@@ -1425,7 +1313,7 @@
       {
         "name": "Lima Metropolitana",
         "bbox": [
-          -77.2,
+          -77.2066,
           -12.4188,
           -76.6322,
           -11.5835
@@ -1434,10 +1322,10 @@
       {
         "name": "Loreto",
         "bbox": [
-          -77.8263,
+          -77.8225,
           -8.7012,
-          -69.9626,
-          -0.0291
+          -69.95,
+          -0.0347
         ]
       },
       {
@@ -1445,15 +1333,15 @@
         "bbox": [
           -72.3995,
           -13.373,
-          -68.6542,
+          -68.6428,
           -9.9504
         ]
       },
       {
         "name": "Moquegua",
         "bbox": [
-          -71.475,
-          -17.8197,
+          -71.4762,
+          -17.8294,
           -69.9914,
           -16.0091
         ]
@@ -1470,19 +1358,19 @@
       {
         "name": "Piura",
         "bbox": [
-          -81.3292,
-          -6.4167,
-          -79.2282,
-          -4.0868
+          -81.3277,
+          -6.3562,
+          -79.2286,
+          -4.0729
         ]
       },
       {
         "name": "Puno",
         "bbox": [
           -71.094,
-          -17.403,
-          -68.7958,
-          -13.0125
+          -17.3145,
+          -68.8241,
+          -13.0059
         ]
       },
       {
@@ -1497,19 +1385,19 @@
       {
         "name": "Tacna",
         "bbox": [
-          -71.1355,
-          -18.35,
-          -69.4667,
+          -71.1441,
+          -18.3594,
+          -69.464,
           -16.7896
         ]
       },
       {
         "name": "Tumbes",
         "bbox": [
-          -81.044,
+          -81.0556,
           -4.2085,
-          -80.165,
-          -3.4083
+          -80.1599,
+          -3.3888
         ]
       },
       {
@@ -1517,86 +1405,17 @@
         "bbox": [
           -75.9535,
           -11.4362,
-          -70.4958,
+          -70.4903,
           -7.2788
         ]
       },
       {
         "name": "Áncash",
         "bbox": [
-          -78.6583,
+          -78.6603,
           -10.7693,
           -76.7342,
           -8.0562
-        ]
-      }
-    ]
-  },
-  "all_units": {
-    "full": {
-      "country": "full",
-      "map": "",
-      "download": "data/downloads/choco_units_full.geojson",
-      "area_km2": 2746299,
-      "bytes": 7192241,
-      "bbox": [
-        -83.05,
-        -18.35,
-        -66.8458,
-        12.4583
-      ]
-    },
-    "parts": [
-      {
-        "country": "colombia",
-        "map": "",
-        "download": "data/downloads/choco_units_colombia.geojson",
-        "area_km2": 1134160,
-        "bytes": 3288331,
-        "bbox": [
-          -79.0083,
-          -4.375,
-          -66.8458,
-          12.4583
-        ]
-      },
-      {
-        "country": "ecuador",
-        "map": "",
-        "download": "data/downloads/choco_units_ecuador.geojson",
-        "area_km2": 245592,
-        "bytes": 1004225,
-        "bbox": [
-          -81.0,
-          -5.0114,
-          -75.2273,
-          1.4417
-        ]
-      },
-      {
-        "country": "panama",
-        "map": "",
-        "download": "data/downloads/choco_units_panama.geojson",
-        "area_km2": 73859,
-        "bytes": 523712,
-        "bbox": [
-          -83.05,
-          7.2083,
-          -77.1633,
-          9.6333
-        ]
-      },
-      {
-        "country": "peru",
-        "map": "",
-        "download": "data/downloads/choco_units_peru.geojson",
-        "area_km2": 1292689,
-        "bytes": 2376096,
-        "bbox": [
-          -81.3292,
-          -18.35,
-          -68.6542,
-          -0.0291
         ]
       }
     ]
