@@ -28,7 +28,7 @@ We present a new ecological delimitation of the Chocó region using Holdridge's 
 |---|---|---|
 | Chocó ecological region | Wet forest unit delimited in the book (chapter 1) | Colombia, Ecuador, Panama |
 | Transition zones | Transitional forests outside the wet unit | Ecuador, Panama |
-| Bioclimatic units | Six classes of climate and elevation, listed below | Colombia, Ecuador, Panama, Peru |
+| Holdridge life zones | The land around the Chocó region, with one legend for all countries, listed below | Colombia, Ecuador, Panama, Peru |
 
 ### Connect from QGIS
 
@@ -50,44 +50,77 @@ https://raw.githubusercontent.com/KellyTBG/Ecological_delimitation_of_the_Choco_
 https://raw.githubusercontent.com/KellyTBG/Ecological_delimitation_of_the_Choco_region/main/public/data/downloads/choco_transition_full.geojson
 ```
 
-**Bioclimatic units, split by department and province**
+**Holdridge life zones, one link per country**
 
 ```text
-https://raw.githubusercontent.com/KellyTBG/Ecological_delimitation_of_the_Choco_region/main/public/data/downloads/choco_units_full.geojson
+https://raw.githubusercontent.com/legut00/Ecological_delimitation_of_the_Choco_region/main/public/data/downloads/choco_life_zones_colombia.geojson
+https://raw.githubusercontent.com/legut00/Ecological_delimitation_of_the_Choco_region/main/public/data/downloads/choco_life_zones_ecuador.geojson
+https://raw.githubusercontent.com/legut00/Ecological_delimitation_of_the_Choco_region/main/public/data/downloads/choco_life_zones_panama.geojson
+https://raw.githubusercontent.com/legut00/Ecological_delimitation_of_the_Choco_region/main/public/data/downloads/choco_life_zones_peru.geojson
 ```
 
-In the attribute table of the last layer, the `zone` column holds the name of each bioclimatic unit and the `department` column the department or province.
+In the attribute table of the life zone layers, the `zone` column holds the name of each life zone and the `department` column the department or province.
 
 ### Delimitation criteria
 
 ![Delimitation criteria, all four required: mean annual temperature ≥ 24 °C, mean annual precipitation ≥ 2000 mm, potential evapotranspiration ≥ 700 mm per year, and elevation ≤ 1000 m.](data/images/delimitation_criteria.svg)
 
-### Bioclimatic units and associated vegetation types
+### Holdridge life zones
 
-Each pixel is classified by three of those thresholds (temperature, precipitation, elevation); all of them meet the evapotranspiration one. **The vegetation names are an interpretation of each combination, not observed land cover.**
+Biotemperature, precipitation and potential evapotranspiration ratio are the ranges of the [Holdridge life zone system](https://en.wikipedia.org/wiki/Holdridge_life_zones). Each zone is a hexagon of its diagram, so these are guide values: near the edges, neighbouring zones overlap. Premontane and lower montane share a temperature row and are split at about 18 °C (frost line).
 
-The table shows the range of each variable inside every unit, from the minimum to the maximum value among its pixels. The extremes can come from very few pixels. Elevations below sea level are shown as 0.
+Elevation is **not** part of the system: it is the minimum and maximum found, in the elevation model (SRTM), inside the areas mapped as each zone. The extremes can come from very few pixels. Elevations below sea level are shown as 0.
 
-| Unit | Elevation (m) | Temperature (°C) | Precipitation (mm/yr) | Potential evapotranspiration (mm/yr) |
+| Life zone | Biotemperature (°C) | Precipitation (mm/yr) | PET ratio | Elevation (m) |
 |---|---|---|---|---|
-| Lowland tropical humid forest | 0 to 1,000 | 24 to 29 | 2,000 to 11,314 | 1,015 to 2,090 |
-| Tropical dry forest and savannas | 0 to 1,000 | 24 to 29 | 37 to 1,999 | 1,062 to 2,584 |
-| Foothill humid forest | 124 to 1,000 | 11 to 24 | 2,000 to 7,752 | 982 to 1,885 |
-| Montane humid forest and cloud forest | 1,001 to 5,566 | −5 to 24 | 2,000 to 7,752 | 823 to 1,798 |
-| Andean forest and high-mountain vegetation | 1,001 to 6,662 | −8 to 24 | 0 to 1,999 | 706 to 2,187 |
-| Desert vegetation and coastal arid scrub | 0 to 1,000 | 16 to 24 | 0 to 1,999 | 883 to 2,126 |
-
-**Note on tropical dry forest and savannas:** the unit includes transitional areas. About half of it in Panama and Peru receives 1800–2000 mm per year, close to the humid forest threshold. Holdridge-based definitions of tropical dry forest use 700–2000 mm (Espinal 1985); the driest parts fall below that range.
-
-Patches under ~10 km² are merged into their neighbour, and warm areas above 1000 m (about 0.02 %) are left out.
+| Tropical desert | > 24 | < 125 | 16 – 32 | 14 – 169 |
+| Tropical desert scrub | > 24 | 125 – 250 | 8 – 16 | 1 – 449 |
+| Tropical thorn woodland | > 24 | 250 – 500 | 4 – 8 | 0 – 667 |
+| Tropical very dry forest | > 24 | 500 – 1,000 | 2 – 4 | 0 – 1,827 |
+| Tropical dry forest | > 24 | 1,000 – 2,000 | 1 – 2 | 0 – 2,493 |
+| Tropical moist forest | > 24 | 2,000 – 4,000 | 0.5 – 1 | 0 – 2,463 |
+| Tropical wet forest | > 24 | 4,000 – 8,000 | 0.25 – 0.5 | 0 – 2,644 |
+| Tropical rain forest | > 24 | ≥ 8,000 | 0.125 – 0.25 | 1 – 1,846 |
+| Premontane desert | 18 – 24 | < 125 | 8 – 16 | 0 – 2,162 |
+| Premontane desert scrub | 18 – 24 | 125 – 250 | 4 – 8 | 0 – 2,305 |
+| Premontane thorn woodland | 18 – 24 | 250 – 500 | 2 – 4 | 0 – 3,708 |
+| Premontane dry forest | 18 – 24 | 500 – 1,000 | 1 – 2 | 0 – 3,507 |
+| Premontane moist forest | 18 – 24 | 1,000 – 2,000 | 0.5 – 1 | 1 – 3,837 |
+| Premontane wet forest | 18 – 24 | 2,000 – 4,000 | 0.25 – 0.5 | 0 – 4,088 |
+| Premontane rain forest | 18 – 24 | ≥ 4,000 | 0.125 – 0.25 | 0 – 3,747 |
+| Lower montane desert | 12 – 18 | < 125 | 8 – 16 | 110 – 3,976 |
+| Lower montane desert scrub | 12 – 18 | 125 – 250 | 4 – 8 | 668 – 3,760 |
+| Lower montane thorn steppe | 12 – 18 | 250 – 500 | 2 – 4 | 1,079 – 4,031 |
+| Lower montane dry forest | 12 – 18 | 500 – 1,000 | 1 – 2 | 1,173 – 4,917 |
+| Lower montane moist forest | 12 – 18 | 1,000 – 2,000 | 0.5 – 1 | 1,385 – 3,723 |
+| Lower montane wet forest | 12 – 18 | 2,000 – 4,000 | 0.25 – 0.5 | 453 – 4,204 |
+| Lower montane rain forest | 12 – 18 | ≥ 4,000 | 0.125 – 0.25 | 175 – 4,956 |
+| Montane desert | 6 – 12 | < 125 | 4 – 8 | 2,268 – 4,312 |
+| Montane desert scrub | 6 – 12 | 125 – 250 | 2 – 4 | 1,847 – 4,731 |
+| Montane thorn steppe | 6 – 12 | 250 – 500 | 1 – 2 | 2,006 – 5,375 |
+| Montane moist forest | 6 – 12 | 500 – 1,000 | 0.5 – 1 | 2,269 – 4,632 |
+| Montane wet forest | 6 – 12 | 1,000 – 2,000 | 0.25 – 0.5 | 906 – 5,400 |
+| Montane rain forest | 6 – 12 | ≥ 2,000 | 0.125 – 0.25 | 315 – 5,287 |
+| Subalpine desert | 3 – 6 | < 125 | 2 – 4 | 3,573 – 5,091 |
+| Subalpine dry scrub | 3 – 6 | 125 – 250 | 1 – 2 | 3,380 – 5,136 |
+| Subalpine moist paramo | 3 – 6 | 250 – 500 | 0.5 – 1 | 190 – 5,212 |
+| Subalpine wet paramo | 3 – 6 | 500 – 1,000 | 0.25 – 0.5 | 2,111 – 5,519 |
+| Subalpine rain paramo | 3 – 6 | ≥ 1,000 | 0.125 – 0.25 | 1,501 – 5,243 |
+| Alpine dry tundra | 1.5 – 3 | < 125 | 1 – 2 | 3,512 – 5,110 |
+| Alpine moist tundra | 1.5 – 3 | 125 – 250 | 0.5 – 1 | 3,628 – 3,856 |
+| Alpine wet tundra | 1.5 – 3 | 250 – 500 | 0.25 – 0.5 | 3,686 – 5,196 |
+| Alpine rain tundra | 1.5 – 3 | ≥ 500 | 0.125 – 0.25 | 3,736 – 5,733 |
+| Nival | < 1.5 | — | — | 3,152 – 6,662 |
 
 ### Data sources
 
 - Climate: WorldClim version 1 (temperature, precipitation) and Global-ET0 version 3 (potential evapotranspiration).
-- Elevation: SRTM, 90 m. Pixel size of the bioclimatic units: about 460 m.
+- Elevation: SRTM, 90 m. Pixel size of the climate and elevation rasters: about 460 m.
+- Life zones: [IGAC](https://www.igac.gov.co) 2016 (Colombia), [MiAmbiente](https://geoportal.miambiente.gob.pa) (Panama), [SENAMHI](https://www.senamhi.gob.pe) 2017 (Peru) and WorldClim climate. Borders that come from rasters are smoothed with [geoagro-smooth](https://github.com/GeoagrobyTEK/geoagro-smooth).
+- Lakes (shown as *Water*): Natural Earth, and the reservoirs of the Panama map. The Galápagos have no life zones.
 - Country boundaries: Natural Earth 1:10m (public domain). Coast falling outside those borders is assigned to the nearest country, so the countries add up to the whole area.
-- Departments and provinces: [geoBoundaries](https://www.geoboundaries.org) (gbOpen). Colombia: IGAC, CC BY 4.0. Panama: OpenStreetMap contributors, ODbL. Ecuador: CC0. Peru: public domain. The bioclimatic unit downloads carry them in the `department` property; their elevation and climate ranges are those of the whole unit.
-- The two transition zones have no names in the original file; they were identified as Ecuador and Panama by their location.
+- Departments and provinces: [geoBoundaries](https://www.geoboundaries.org) (gbOpen). Colombia: IGAC, CC BY 4.0. Panama: OpenStreetMap contributors, ODbL. Ecuador: CC0. Peru: public domain.
+- The two transition zones have no names in the original file; they were identified as Ecuador and Panama by their location. In the geoviewer and its downloads they are extended over the narrow strips that separated them from the Chocó region (Ecuador 17,810 km², Panama 12,182 km²).
 
 ## Install it
 
@@ -146,18 +179,16 @@ docker compose up -d    # start again
 
 | You want to… | Do this (left panel) |
 |---|---|
-| See one country only | Under **Area**, press *Colombia*, *Ecuador*, *Panama* or *Peru*. *Whole region* goes back to everything. |
-| See only some departments (provinces in Ecuador and Panama) | Choose a country, then tick them under **Departments** / **Provinces**. **Clear** shows the whole country again. |
-| Download only those | Tick the units and departments you want, then press **What is on the map** under **Download**. |
+| Choose countries | Under **Countries**, press one or several. *Whole region* goes back to everything. |
 | Hide or show the delimitation | Tick or untick the boxes under **Delimitation**. |
+| See life zones | Open **Choose life zones** and tick the ones you want, or press *Show all*. |
+| See only some departments (provinces in Ecuador and Panama) | Choose a country, open **Whole countries** under **Departments and provinces** and tick them. |
+| Know what is at a point | Click on the map: it names the delimitation and the life zone there. |
 | Change the background map | Press *Satellite* or *Streets*. |
-| See the bioclimatic units | Under **Bioclimatic units and associated vegetation types**, tick the ones you want, or press *Show all*. |
-| Make that list smaller | Click its title. Click again to open it. |
-| Know what an area is | Click on it in the map. |
-| Zoom | Use the mouse wheel or the **+** and **−** buttons. |
-| Download data | Go to **Download**. Choose the area first: the files change with it. For a single unit, open *One unit at a time*. |
+| Zoom | Use the mouse wheel or the **+** and **−** buttons. Once you have moved the map, it stays where you left it; press **⤢** to frame the selection again. |
+| Download data | Go to **Download**. The files follow what you have chosen. |
 
-Peru has no delimitation layers, so pressing *Peru* shows the bioclimatic units.
+Peru has no delimitation layers, so choosing only Peru shows its life zones.
 
 ### Open the downloaded files
 
@@ -189,6 +220,7 @@ cargo test
 | Folder | Contents |
 |---|---|
 | `data/geojson/` | Source layers (the original ones are never modified) |
+| `scripts/` | Scripts that build the life zones and prepare the data |
 | `public/data/downloads/` | Whole area and per country, for download |
 | `public/data/map/` | Simplified copies used to draw the map |
 
@@ -196,71 +228,54 @@ To regenerate the data:
 
 ```bash
 pip install -r scripts/requirements.txt
-python scripts/build_bioclimatic_units.py <folder with the Earth Engine rasters>   # only if the rasters change
+python scripts/build_life_zones_map.py <data folder with the rasters and official maps>   # only if they change
 python scripts/prepare_data.py
 ```
 
 ## What the geoviewer looks like
 
-This repository includes a **geoviewer**, an interactive map that opens in your web browser, just like any web page. You do not need to know anything about maps or programming to explore it. Each *layer* is a coloured shape drawn on top of the map, like a transparent sheet that you can switch on or off. You can zoom in from the whole region down to a particular place, and choose a satellite image or a street map as the background. Click on a coloured area to read what it is, its size and, for bioclimatic units, its elevation, temperature, rainfall and evapotranspiration. You can focus on one country (Colombia, Ecuador, Panama or Peru) and, within it, see the bioclimatic units of the departments or provinces you pick. Everything you see can be downloaded as GeoJSON files, ready for mapping programs such as QGIS. It helps students, researchers, teachers and planners see where each environment is, without learning specialised mapping software or processing any data. You can [open it online](https://legut00.github.io/Ecological_delimitation_of_the_Choco_region/) or run it on your own computer with Docker (the steps are above); either way it needs an internet connection to draw the background map. Keep in mind its limits: the maps show climate and elevation at a regional scale, not the vegetation that stands there today, so they do not replace field work.
+This repository includes a **geoviewer**, an interactive map that opens in your web browser, just like any web page. You do not need to know anything about maps or programming to explore it. Each *layer* is a coloured shape drawn on top of the map, like a transparent sheet that you can switch on or off. You can zoom in from the whole region down to a particular place, and choose a satellite image or a street map as the background. Click on a coloured area to read what it is and its size. You can choose one or several countries (Colombia, Ecuador, Panama, Peru), pick the life zones you care about and narrow them to some departments or provinces. Everything you see can be downloaded as GeoJSON files, ready for mapping programs such as QGIS. It helps students, researchers, teachers and planners see where each environment is, without learning specialised mapping software or processing any data. You can [open it online](https://legut00.github.io/Ecological_delimitation_of_the_Choco_region/) or run it on your own computer with Docker (the steps are above); either way it needs an internet connection to draw the background map. Keep in mind its limits: the maps describe climate zones at a regional scale, not the vegetation that stands there today, so they do not replace field work.
 
 **Chocó ecological region** (purple) and its transition zones (blue), as you see them when you open the geoviewer. Shown here with the *Streets* background.
 
 ![Chocó ecological region and transition zones](data/images/geoviewer_start.jpg)
 
-**Bioclimatic units**, all six switched on with *Show all*.
+**Holdridge life zones**, all switched on with *Show all*. The Chocó region stays on top.
 
-![Map with all the bioclimatic units](data/images/geoviewer_units.jpg)
+![Map with all the life zones](data/images/geoviewer_life_zones.jpg)
 
 ## How the selection works
 
 The panel on the left of the geoviewer is used from top to bottom: first **where**, then **what**, and finally **download**.
 
-### 1. Area: choose where
+### 1. Countries: choose where
 
-<p align="center"><img src="data/images/panel_area.png" alt="Area buttons with Colombia selected" width="340"></p>
+<p align="center"><img src="data/images/panel_area.png" alt="Country buttons with Colombia and Ecuador selected" width="340"></p>
 
-Press one button: **Whole region**, **Colombia**, **Ecuador**, **Panama** or **Peru**. The map moves to that area and shows only what is inside it, and the download buttons change with it. **Whole region** brings everything back.
+Press one or several countries; press one again to remove it. **Whole region** brings everything back.
 
-Peru is outside the Chocó ecological region, so it only has bioclimatic units; the geoviewer switches them on for you.
+### 2. Holdridge life zones: choose what
 
-### 2. Departments: narrow it down
+<p align="center"><img src="data/images/panel_life_zones.png" alt="Drop-down list of life zones" width="340"></p>
+
+The list shows the life zones that occur in the chosen countries. Tick the ones you want, or use **Show all** and **Hide all**.
+
+### 3. Departments and provinces: narrow it down
 
 <p align="center"><img src="data/images/panel_departments.png" alt="Departments list with Antioquia and Chocó ticked" width="340"></p>
 
-This list appears after you choose a country. It is called **Departments** in Colombia and Peru, and **Provinces** in Ecuador and Panama.
-
-- Tick one or more to see the bioclimatic units **only there**. If all units were hidden, they are switched on. The delimitation layers stay whole, drawn as outlines.
-- With nothing ticked, you see the whole country.
-- **Clear** unticks everything. Choosing another area also does it.
-- Click the list title to fold or open it.
-
-### 3. Bioclimatic units and associated vegetation types: choose what
-
-<p align="center"><img src="data/images/panel_units.png" alt="List of bioclimatic units with Show all and Hide all" width="340"></p>
-
-Each line is one unit, with its colour on the map and the range of each variable.
-
-- Tick a box to show that unit, and untick it to hide it.
-- **Show all** and **Hide all** switch the six units at once.
-- Click a coloured area on the map to read its details.
+This list appears after you choose a country. Tick one or more to see the life zones **only there**. A chosen country with nothing ticked is shown whole. **Clear** unticks everything.
 
 ### 4. Download (GeoJSON, WGS 84): take the data with you
 
-<p align="center"><img src="data/images/panel_download.png" alt="Download buttons for Colombia" width="340"></p>
+<p align="center"><img src="data/images/panel_download.png" alt="Download buttons for two countries" width="340"></p>
 
-GeoJSON is a common file format for maps, and WGS 84 is the coordinate system used by GPS. Each button shows the area covered and the size of the file.
+GeoJSON is a common file format for maps, and WGS 84 is the coordinate system used by GPS.
 
-| Button | What you get | When you see it |
-|---|---|---|
-| **What is on the map** | The units you have ticked, only in the departments or provinces you have ticked | When at least one department or province is ticked |
-| **Chocó ecological region** and **Transition zones** | That delimitation layer, for the area chosen | When the area has that layer |
-| **All bioclimatic units** | The six units in one file, for the area chosen | Always |
-| **One unit at a time** | A list to download a single unit | Click it to open the list |
-
-Only **What is on the map** follows your ticks. The other buttons give the complete layer for the area chosen, whatever is ticked.
-
-**Example:** to get the lowland forest of one Colombian department, press **Colombia**, tick the department, press **Hide all**, tick **Lowland tropical humid forest** and press **What is on the map**.
+| Button | What you get |
+|---|---|
+| **Chocó ecological region** and **Transition zones** | That delimitation layer, for the countries chosen |
+| **Holdridge life zones** | The life zones of the countries, departments and zones chosen (everything in those countries if no zone is ticked) |
 
 ## Cite
 
